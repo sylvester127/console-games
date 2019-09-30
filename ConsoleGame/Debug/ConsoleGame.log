@@ -1,0 +1,10 @@
+﻿  Character.cpp
+d:\projects\visual studio 2017\console game\consolegame\character.cpp(55): warning C4091: 'static ': 변수를 선언하지 않으면 'Character' 왼쪽은 무시됩니다.
+  Util.cpp
+d:\projects\visual studio 2017\console game\consolegame\util.cpp(62): warning C4244: '=': 'double'에서 'SHORT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  main.cpp
+  Scene.cpp
+d:\projects\visual studio 2017\console game\consolegame\scene.cpp(168): error C2562: 'Scene::home': 'void' 함수에서 값을 반환하고 있습니다.
+  d:\projects\visual studio 2017\console game\consolegame\scene.cpp(113): note: 'Scene::home' 선언을 참조하십시오.
+  코드를 생성하고 있습니다...
+d:\projects\visual studio 2017\console game\consolegame\util.cpp(37): warning C4715: 'Util::keyControl': 모든 제어 경로에서 값을 반환하지는 않습니다.
