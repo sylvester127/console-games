@@ -1,4 +1,0 @@
-﻿  Main.cpp
-d:\projects\visual studio 2017\console game\snake\main.cpp(17): warning C4091: 'typedef ': 변수를 선언하지 않으면 'Position' 왼쪽은 무시됩니다.
-d:\projects\visual studio 2017\console game\snake\main.cpp(27): warning C4091: 'typedef ': 변수를 선언하지 않으면 'Snake' 왼쪽은 무시됩니다.
-  Snake.vcxproj -> D:\Projects\Visual Studio 2017\Console Game\Debug\Snake.exe
