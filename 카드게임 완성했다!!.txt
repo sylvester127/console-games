@@ -1,0 +1,1910 @@
+#include <stdio.h>
+
+#include <time.h>
+
+#include <stdlib.h>
+
+//카드게임을 만들어 보자..
+
+
+
+
+//srand((unsigned)time(NULL));
+
+
+typedef struct gaming
+
+{
+
+int cardnum[10];
+
+int sumofmoney;
+
+int win;
+
+int lose;
+
+int money;
+
+int bet;
+
+char secondgameyes;
+
+int userbet;
+
+int score;
+
+int shape[4][13];
+
+int counting;
+
+};gaming; 
+
+void winlose (struct gaming *abc, struct gaming *abc1)
+{
+	int i = 0;
+	int j = 0;
+	int n = 0;
+	int k = 0;
+	int onepairhightemp = 0;
+	int onepairhightemp2 = 0;
+	int twopairhighindex = 0;
+	int twopairlowindex =0;
+	int twopairhighindex2 = 0;
+	int twopairlowindex2 = 0;
+	int straighthighcard = 0;
+	int straighthighcard2 = 0;
+	int straighthightemp;
+	int straighthightemp2;
+	int triplecard;
+	int triplecard2;
+	int cardtemp[5];
+	int cardtemp2[5];
+	int cardcontrol[5];
+	int cardcontrol2[5];
+	int onepairindex[2];
+	int twopairindex[4];
+	int onepairindex2[2];
+	int twopairindex2[4];
+	int flusharray[5];
+	int flusharray2[5];
+	int copy;
+	int flushhighindex;
+	int flushhighindex2;
+	int acecardindex = 0;
+	int acecardindex2 = 0;
+	int acecard;
+	int acecard2;
+
+char shaping[4][10] = {
+		{"♣\0"},
+		{"♥\0"},
+		{"◆\0"},
+		{"♠\0"},
+	};
+	char numbering[13][5] = {
+		
+		{" 2\0"},
+		{" 3\0"},
+		{" 4\0"},
+		{" 5\0"},
+		{" 6\0"},
+		{" 7\0"},
+		{" 8\0"},
+		{" 9\0"},
+		{"10\0"},
+		{" J\0"},
+		{" Q\0"},
+		{" K\0"},
+		{" A\0"},
+	};
+
+	for(i = 0; i <5; i++)
+	{
+		cardtemp[i] = (*abc).cardnum[i] /13;
+		cardtemp2[i] = (*abc1).cardnum[i] /13;
+		cardcontrol[i] = (*abc).cardnum[i] % 13;
+		cardcontrol2[i] = (*abc1).cardnum[i] % 13;
+	}
+	if( (*abc1).score > (*abc).score)
+	{
+		printf("==당신이 졌습니다 당신은 %d $만큼의 돈을 잃었습니다 ==\n" ,(*abc).bet);
+		(*abc1).money += 2*(*abc).bet;
+		
+
+	}
+	if( (*abc).score > (*abc1).score)
+	{
+		printf("==당신이 이겼습니다 당신은 %d $만큼의 돈을 땄습니다 ==\n" ,(*abc).bet);
+		(*abc).money += 2 * (*abc).bet;
+		
+	}
+	//플레이어와 컴퓨터의 족보가 같을때
+	if( (*abc).score == (*abc1).score)
+		{
+			acecard = cardcontrol[0];
+			acecard2 = cardcontrol2[0];
+			//컴퓨터와 플레이어 모두 아무족보도 아닌카드일때;
+			if((*abc).score == 1 && (*abc).score == 1)
+			{
+				for( i = 0; i< 5; i ++)
+				{
+					if(acecard < cardcontrol[i])
+					{
+						acecard = cardcontrol[i];
+						acecardindex = i;
+					}
+				}
+				for( i = 0; i< 5; i ++)
+				{
+					if(acecard2 < cardcontrol2[i])
+					{
+						acecard2 = cardcontrol2[i];
+						acecardindex2 = i;
+					}
+				}
+				if (cardcontrol[acecardindex] > cardcontrol2[acecardindex2])
+				{
+					printf(" 당신의 가장 높은 카드의 숫자인 %s 가 컴퓨터의 가장높은 숫자인 %s 보다 높습니다 !!\n", numbering[cardcontrol[acecardindex]], numbering[cardcontrol2[acecardindex2]]);
+					printf("따라서 당신이 이겼습니다 !!\n");
+					printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+					(*abc).money += 2* (*abc).bet;
+				}
+				if (cardcontrol[acecardindex] < cardcontrol2[acecardindex2])
+				{
+					printf(" 당신의 가장 높은 카드의 숫자인 %s 가 컴퓨터의 가장높은 숫자인 %s 보다 낮습니다 !!\n", numbering[cardcontrol[acecardindex]], numbering[cardcontrol2[acecardindex2]]);
+					printf("따라서 당신이 졌습니다 !!\n");
+					printf("당신은 %d $ 의 돈을 잃었습니다 \n",(*abc).bet);
+					(*abc1).money += 2* (*abc).bet;
+				}
+				if (cardcontrol[acecardindex] == cardcontrol2[acecardindex2])
+				{
+					printf("숫자가 같으니 모양으로 비교합니다 !!\n");
+					if(cardtemp[acecardindex] > cardtemp2[acecardindex2])
+					{
+						printf(" 당신의 가장높은 카드인 %s 의 문양 %s 는 컴퓨터의 가장높은 카드인 %s의 문양 %s보다 높습니다" ,numbering[cardcontrol[acecardindex]], shaping[cardtemp[acecardindex]],numbering[cardcontrol2[acecardindex2]],shaping[cardtemp2[acecardindex2]]);
+						printf(" 따라서 당신이 이겼습니다 !!\n");
+						printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+						(*abc).money += 2* (*abc).bet;
+					}
+					if(cardtemp[acecardindex] < cardtemp2[acecardindex2])
+					{
+						printf(" 당신의 가장높은 카드인 %s 의 문양 %s 는 컴퓨터의 가장높은 카드인 %s의 문양 %s보다 낮습니다" ,numbering[cardcontrol[acecardindex]], shaping[cardtemp[acecardindex]],numbering[cardcontrol2[acecardindex2]],shaping[cardtemp2[acecardindex2]]);
+						printf(" 따라서 당신이 졌습니다 !!\n");
+						printf("당신은 %d $ 의 돈을 잃었습니다 \n",(*abc).bet);
+						(*abc1).money += 2* (*abc).bet;
+					}
+				}
+			}
+
+
+		//그중에서도 플레이어와 컴퓨터 모두 원페어일때
+		if((*abc).score == 2 && (*abc1).score ==2)
+		{
+			for(i = 0; i< 4; i++)
+			{
+				for(j = i+1; j< 5; j++)
+				{
+					if(cardcontrol[i] == cardcontrol[j])
+					{
+				      onepairindex[0] = i;
+					  onepairindex[1] = j;
+				}
+			}
+			}
+
+				for( i = 0; i<4 ; i++)
+				{
+					for(j = i +1; j <5; j ++)
+					{
+						if(cardcontrol2[i] == cardcontrol2[j])
+						{
+						onepairindex2[0] = i;
+						onepairindex2[1] = j;
+						}
+					}
+				}	
+				
+				
+
+				if(cardcontrol2[onepairindex2[0]] > cardcontrol[onepairindex[0]])
+				{
+					printf("==당신의 패 : %s One pair 컴퓨터의 패 : %s One Pair 당신이 졌습니다..==\n ", numbering[cardcontrol[onepairindex[0]]] ,numbering[cardcontrol2[onepairindex2[0]]]);
+						(*abc1).money += 2*(*abc).bet;
+						printf("==당신은 %d $ 만큼의 돈을 잃었습니다 ==\n",(*abc).bet);
+				}
+				if(cardcontrol2[onepairindex2[0]] < cardcontrol[onepairindex[0]])
+				{
+					printf("==당신의 패 : %s One pair 컴퓨터의 패 : %s One Pair 당신이 이겼습니다!==\n ", numbering[cardcontrol[onepairindex[0]]] ,numbering[cardcontrol2[onepairindex2[0]]]);
+						(*abc).money += 2*(*abc).bet;
+						printf("==당신은 %d $ 만큼의 돈을 땄습니다 ==\n",(*abc).bet);
+				}
+				if(cardcontrol2[onepairindex2[0]] == cardcontrol[onepairindex[0]])
+				{
+					printf("==숫자가 같으니 모양으로 비교합니다 ==!!\n");
+					
+					if(cardtemp[onepairindex[0]] > cardtemp[onepairindex[1]])
+					{
+						onepairhightemp = cardtemp[onepairindex[0]];
+					}
+					else
+					{
+						onepairhightemp = cardtemp[onepairindex[1]];
+					}
+
+					if(cardtemp2[onepairindex2[0]] > cardtemp2[onepairindex2[1]])
+					{
+						onepairhightemp2 = cardtemp2[onepairindex2[0]];
+					}
+					else
+					{
+						onepairhightemp2 = cardtemp2[onepairindex2[1]];
+					}
+			
+				if(onepairhightemp2 > onepairhightemp)
+				{
+					
+					printf("컴퓨터의 Onepair 높은문양 %s 당신의 높은문양 %s 당신이 졌습니다..\n",shaping[onepairhightemp2], shaping[onepairhightemp]);
+							(*abc1).money += 2*(*abc).bet;
+						printf("당신은 %d $ 만큼의 돈을 잃었습니다 \n",(*abc).bet);
+				}
+				if(onepairhightemp2 < onepairhightemp)
+				{
+					printf("컴퓨터의 Onepair높은문양 %s 당신의 높은문양 %s 당신이 이겼습니다..\n",shaping[onepairhightemp2], shaping[onepairhightemp]);
+							(*abc).money += 2*(*abc).bet;
+						printf("당신은 %d $ 만큼의 돈을 땄습니다 \n",(*abc).bet);
+				}
+				}
+
+		}
+		if((*abc).score == 3 && (*abc1).score == 3)
+		{
+			for(i = 0 ; i <4; i++)
+			{
+				for(j = i+1 ; j<5; j++)
+				{
+					if(cardcontrol[i] == cardcontrol[j])
+					{
+						twopairindex[n] = i;
+						twopairindex[n+1] = j;
+						n = n + 2;
+					}
+				}
+			}
+			n = 0;
+			i = 0;
+			j = 0;
+			for(i = 0 ; i <4; i++)
+			{
+				for(j = i+1 ; j<5 ;j++)
+				{
+					if(cardcontrol2[i] == cardcontrol2[j])
+					{
+						twopairindex2[n] = i;
+						twopairindex2[n+1] = j;
+						n = n+2;
+					}
+				}
+			}
+		
+			n = 0;
+			if(cardcontrol[twopairindex[0]] > cardcontrol[twopairindex[2]])
+			{
+			twopairhighindex = 0;
+			twopairlowindex = 2;
+			}
+			else
+			{
+					twopairlowindex =0;
+			twopairhighindex = 2;
+			}
+
+			if(cardcontrol2[twopairindex2[0]] > cardcontrol2[twopairindex2[2]])
+			{
+			twopairhighindex2 = 0;
+			twopairlowindex2 = 2;
+			}
+			else
+			{
+					twopairlowindex2 = 0;
+			twopairhighindex2 = 2;
+			}
+			/*for( i = 0 ; i < 4; i++){
+
+			printf(" %d ", twopairindex[i]);
+			}
+			printf(" \n");
+			for( i = 0 ; i < 4; i++){
+
+			printf(" %d ", twopairindex2[i]);
+			}*/
+			if(cardcontrol[twopairindex[twopairhighindex]] > cardcontrol2[twopairindex2[twopairhighindex2]])
+			{
+				printf("당신의 패인 twopair중 높은것은 %s 컴퓨터는 %s 이므로 당신이 이겼습니다\n",numbering[cardcontrol[twopairindex[twopairhighindex]]],numbering[cardcontrol2[twopairindex2[twopairhighindex2]]]);
+				(*abc).money += 2* (*abc).bet;
+				printf("당신은 %d $ 를 땄습니다",(*abc).bet);
+			}
+			if(cardcontrol[twopairindex[twopairhighindex]] < cardcontrol2[twopairindex2[twopairhighindex2]])
+			{
+				printf("당신의 패인 twopair중 높은것은 %s 컴퓨터는 %s 이므로 당신이 졌습니다\n",numbering[cardcontrol[twopairindex[twopairhighindex]]] , numbering[cardcontrol2[twopairindex2[twopairhighindex2]]]);
+				(*abc1).money += 2* (*abc).bet;
+				printf("당신은 %d $ 를 잃었습니다\n",(*abc).bet);
+			}
+			if(cardcontrol[twopairindex[twopairhighindex]] == cardcontrol2[twopairindex2[twopairhighindex2]])
+			{
+				printf("당신과 컴퓨터의 Two Pair 중 높은 패가 같으므로 낮은패로 비교합니다 \n");
+				if(cardcontrol[twopairindex[twopairlowindex]] > cardcontrol2[twopairindex2[twopairlowindex2]])
+					{printf("당신의 낮은패는 %s 이고 컴퓨터는 %s 이므로 당신이 이겼습니다\n",numbering[cardcontrol[twopairindex[twopairlowindex]]], numbering[cardcontrol[twopairindex[twopairlowindex]]]);
+				(*abc).money += 2* (*abc).bet;
+				printf("당신은 %d $ 를 땄습니다",(*abc).bet);
+				}
+				if(cardcontrol[twopairindex[twopairlowindex]] < cardcontrol2[twopairindex2[twopairlowindex2]])
+					{printf("당신의 낮은패는 %s 이고 컴퓨터는 %s 이므로 당신이 졌습니다\n",numbering[cardcontrol[twopairindex[twopairlowindex]]], numbering[cardcontrol[twopairindex[twopairlowindex]]]);
+				(*abc1).money += 2* (*abc).bet;
+				printf("당신은 %d $ 를 잃었습니다\n",(*abc).bet);
+				}
+				if(cardcontrol[twopairindex[twopairlowindex]] == cardcontrol2[twopairindex2[twopairlowindex2]])
+				{
+					printf("낮은패의 숫자마저 같으니 모양으로 비교합니다\n");
+						if(cardtemp[twopairindex[twopairhighindex]] < cardtemp[twopairindex[(twopairhighindex) +1]])	
+						{
+							twopairhighindex = (twopairhighindex) +1;
+						}
+						
+						
+								if(cardtemp2[twopairindex2[twopairhighindex2]] < cardtemp2[twopairindex2[(twopairhighindex2)+1]])
+								{
+									twopairhighindex2 = (twopairhighindex2) + 1;
+								}
+								
+						if(cardtemp[twopairindex[twopairhighindex]] > cardtemp2[twopairindex2[twopairhighindex2]])
+						{
+							printf("당신의 Two Pair 의 %s 의 높은 문양 %s 컴퓨터의 Two Pair 의 %s 높은 문양은 %s입니다\n",numbering[cardcontrol[twopairindex[twopairhighindex]]],shaping[cardtemp[twopairindex[twopairhighindex]]],numbering[cardcontrol2[twopairindex2[twopairhighindex2]]],shaping[cardtemp2[twopairindex2[twopairhighindex2]]]);
+							printf("따라서 당신이 이겼습니다 !!\n");
+						printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+						(*abc).money += 2* (*abc).bet;
+						}
+						if(cardtemp[twopairhighindex] < cardtemp2[twopairhighindex2])
+						{
+							printf("당신의 Two Pair 의 %s 의 높은 문양 %s 컴퓨터의 Two Pair 의 %s 높은 문양은 %s입니다\n",numbering[cardcontrol[twopairindex[twopairhighindex]]],shaping[cardtemp[twopairindex[twopairhighindex]]],numbering[cardcontrol2[twopairindex2[twopairhighindex2]]],shaping[cardtemp2[twopairindex2[twopairhighindex2]]]);
+							printf("따라서 당신이 졌습니다 !!\n");
+						printf("당신은 %d $ 의 돈을 잃었습니다 \n",(*abc).bet);
+						(*abc1).money += 2* (*abc).bet;
+						}
+				}
+			}
+			}
+			if((*abc).score == 4 && (*abc).score ==4)
+			{
+				for(i = 0; i < 3; i++ )
+				{
+					for(j = i + 1; j < 4 ; j++)
+					{
+						for(n = j + 1; n < 5 ; j++)
+						{
+							if(cardcontrol[i] == cardcontrol [j] && cardcontrol[j] == cardcontrol[n])
+							{
+								triplecard = cardcontrol2[i];
+						}
+						}
+					}
+				}
+				for(i = 0; i < 3; i++ )
+				{
+					for(j = i + 1; j < 4 ; j++)
+					{
+						for(n = j + 1; n < 5 ; j++)
+						{
+							if(cardcontrol2[i] == cardcontrol2[j] && cardcontrol2[j] == cardcontrol2[n])
+							{
+								triplecard2 = cardcontrol2[i];
+						}
+						}
+					}
+				}
+				if (triplecard2 < triplecard)
+				{
+					printf("당신의 %s Tripple 이고 컴퓨터 는 %s Tripple 이므로 당신이 이겼습니다 !!\n",numbering[triplecard], numbering[triplecard2]);
+					printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+					(*abc).money += 2* (*abc).bet;
+				}
+				if (triplecard2 > triplecard)
+				{
+					printf("당신의 %s Tripple 이고 컴퓨터 는 %s Tripple 이므로 당신이 졌습니다 !!\n",numbering[triplecard], numbering[triplecard2]);
+					printf("당신은 %d $ 의 돈을 잃었습니다 \n",(*abc).bet);
+					(*abc1).money += 2* (*abc).bet;
+				}
+			}
+			if((*abc).score == 5 && (*abc1).score == 5)
+			{
+				straighthighcard = cardcontrol[0];
+				for(i = 0; i < 5; i ++)
+				{
+					if (straighthighcard < cardcontrol[i])
+					{
+						straighthighcard = i;
+					}
+				}
+				straighthighcard2 = cardcontrol2[0];
+				for(i = 0; i < 5; i ++)
+				{
+					if (straighthighcard2 < cardcontrol2[i])
+					{
+						straighthighcard2 = i;
+						
+					}
+				}
+				if(cardcontrol[straighthighcard] > cardcontrol2[straighthighcard2])
+				{
+					printf("당신의 Straight 패에서 가장 높은숫자는 %s이고 컴퓨터는 %s입니다\n",numbering[cardcontrol[straighthighcard]], numbering[cardcontrol2[straighthighcard2]]);
+					printf("따라서 당신이 이겼습니다\n");
+					printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+					(*abc).money += 2* (*abc).bet;
+				}
+				if(cardcontrol[straighthighcard] <cardcontrol2[straighthighcard2])
+				{
+					printf("당신의 Straight 패에서 가장 높은숫자는 %s이고 컴퓨터는 %s입니다\n",numbering[cardcontrol[straighthighcard]], numbering[cardcontrol2[straighthighcard2]]);
+					printf("따라서 당신이 졌습니다\n");
+					printf("당신은 %d $ 의 돈을 잃었습니다 \n",(*abc).bet);
+					(*abc1).money += 2* (*abc).bet;
+				}
+				if(cardcontrol[straighthighcard] == cardcontrol2[straighthighcard2])
+				{
+					printf("당신과 컴퓨터의 숫자가 같으므로 모양으로 비교합니다\n");
+					
+				  if(cardtemp[straighthighcard] > cardtemp2[straighthighcard]) 
+				  {
+					  printf("당신의 높은 카드 %s의 문양은 %s 입니다 컴퓨터는 %s의 문양이 %s 입니다 \n", numbering[cardcontrol[straighthighcard]], shaping[cardtemp[straighthighcard]],numbering[cardcontrol2[straighthighcard2]],shaping[cardtemp2[straighthighcard2]]); 
+					  printf("따라서 당신이 이겼습니다 !!\n");
+						printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+						(*abc).money += 2* (*abc).bet;
+				  }
+				  if(cardtemp[straighthighcard] < cardtemp2[straighthighcard]) 
+				  {
+					    printf("당신의 높은 카드 %s의 문양은 %s 입니다 컴퓨터는 %s의 문양이 %s 입니다 \n", numbering[cardcontrol[straighthighcard]], shaping[cardtemp[straighthighcard]],numbering[cardcontrol2[straighthighcard2]],shaping[cardtemp2[straighthighcard2]]); 
+					    printf("따라서 당신이 졌습니다 !!\n");
+						printf("당신은 %d $ 의 돈을 잃었습니다 \n",(*abc).bet);
+						(*abc1).money += 2* (*abc).bet;
+				  }
+				}
+			}
+			if((*abc).score == 6 && (*abc1).score == 6)
+			{
+				for(i = 0 ; i <5 ; i ++)
+				{
+					if(cardcontrol[i] == 12)
+					{
+						straighthighcard = i;
+					}
+				}
+				for(i = 0 ; i <5 ; i ++)
+				{
+					if(cardcontrol2[i] == 12)
+					{
+						straighthighcard2 = i;
+					}
+				}
+				if(cardtemp[straighthighcard] > cardtemp2[straighthighcard2])
+				{
+					printf("당신의 A의 의 문양은 %s이고 컴퓨터는 %s 입니다 따라서 당신이 이겼습니다.\n",shaping[cardtemp[straighthighcard]], shaping[cardtemp2[straighthighcard2]]);
+					printf("당신은 %d $ 의 돈을 잃었습니다 \n",(*abc).bet);
+					(*abc).money += 2* (*abc).bet;
+				}
+				if(cardtemp[straighthighcard] < cardtemp2[straighthighcard2])
+				{
+					printf("당신의 A의 의 문양은 %s이고 컴퓨터는 %s 입니다 따라서 당신이 졌습니다.\n",shaping[cardtemp[straighthighcard]], shaping[cardtemp2[straighthighcard2]]);
+					printf("당신은 %d $ 의 돈을 잃었습니다 \n",(*abc).bet);
+					(*abc1).money += 2* (*abc).bet;
+				}
+			}
+			if((*abc).score == 7 && (*abc1).score == 7)
+			{
+				
+				for(i = 0 ; i < 5; i ++)
+				{
+					if(cardcontrol[i] == 12)
+					{
+						straighthighcard = i;
+					}
+				}
+				for(i = 0 ; i < 5; i ++)
+				{
+					if(cardcontrol2[i] == 12)
+					{
+						straighthighcard2 = i;
+					}
+				}
+				if(cardtemp[straighthighcard] > cardtemp2[straighthighcard2])
+				{
+					printf("당신의 Mountain A의 문양은 %s 이고 컴퓨터의 Mountain A의 문양은 %s 입니다 \n" , shaping[cardtemp[straighthighcard]], shaping[cardtemp2[straighthighcard2]]);
+					printf("따라서 당신이 이겼습니다\n");
+					printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+					(*abc).money += 2* (*abc).bet;
+				}
+				if(cardtemp[straighthighcard] < cardtemp2[straighthighcard2])
+				{
+					printf("당신의 Mountain A의 문양은 %s 이고 컴퓨터의 Mountain A의 문양은 %s 입니다 \n" , shaping[cardtemp[straighthighcard]], shaping[cardtemp2[straighthighcard2]]);
+					printf("따라서 당신이 졌습니다\n");
+					printf("당신은 %d $ 의 돈을 잃었습니다 \n",(*abc).bet);
+					(*abc1).money += 2* (*abc).bet;
+				}
+			}
+			if((*abc).score == 8 && (*abc1).score == 8)
+			{
+				flushhighindex = 0;
+				for(i = 1; i < 5 ; i ++)
+				{
+					if(cardcontrol[i] > cardcontrol[flushhighindex]) 
+					{
+						flushhighindex = i;
+					}
+				}
+				flushhighindex2 = 0;
+				for(i = 1; i < 5 ; i ++)
+				{
+					if(cardcontrol[i] > cardcontrol[flushhighindex]) 
+					{
+						flushhighindex2 = i;
+					}
+				}
+
+				for(i = 0; i<5; i ++)
+				{
+					flusharray[i] = cardcontrol[i];
+					flusharray2[i] = cardcontrol2[i];
+				}
+				for(i = 0 ; i <4 ; i++)
+				{
+					for(j = i+1; j<5; j++)
+					{
+						if(flusharray[i] < flusharray[j])
+						{
+							copy = flusharray[i];
+							flusharray[i] = flusharray[j];
+							flusharray[j] = copy;
+								}
+									}
+										}
+				for(i = 0 ; i <4 ; i++)
+				{
+					for(j = i+1; j<5; j++)
+					{
+						if(flusharray2[i] < flusharray2[j])
+						{
+							copy = flusharray2[i];
+							flusharray2[i] = flusharray2[j];
+							flusharray2[j] = copy;
+								}
+									}
+										}
+
+
+				
+				for (n = 1; n<6 ; n++)
+				{
+				if(flusharray[n] > flusharray2[n])
+				{
+						printf("당신의 Flush 의 %d번째로 큰 숫자인 %s가 컴퓨터의 %d번째로 큰 숫자인 %s보다 큽니다\n" ,n,numbering[flusharray[n]],n,numbering[flusharray2[n]]);
+					printf("당신이 이겼습니다 !!\n");
+					printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+					(*abc).money += 2* (*abc).bet;
+					break;
+				}
+				if(flusharray[n] < flusharray2[n])
+				{
+						printf("당신의 Flush 의 %d번째로 큰 숫자인 %s가 컴퓨터의 %d번째로 큰 숫자인 %s보다 큽니다\n" ,n,numbering[flusharray[n]],n,numbering[flusharray2[n]]);
+					printf("당신이 졌습니다 !!\n");
+					printf("당신은 %d $ 의 돈을 잃었습니다 \n",(*abc).bet);
+					(*abc1).money += 2* (*abc).bet;
+					break;
+				}
+				if(n == 4 && flusharray[n] == flusharray2[n])
+				{
+					printf("가진카드의 숫자가 아예같으니 모양으로 비교합니다 !\n");
+					if(cardtemp[flushhighindex] > cardtemp2[flushhighindex2])
+					{
+						printf("당신의 문양 %s  컴퓨터의 문양 %s 보다 높습니다 \n", shaping[cardtemp[flushhighindex]] ,shaping[cardtemp2[flushhighindex2]]);
+						printf("따라서 당신이 이겼습니다 !!\n");
+						printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+						(*abc).money += 2* (*abc).bet;
+					}
+					if(cardtemp[flushhighindex] < cardtemp2[flushhighindex2])
+					{
+						printf("당신의 가장 %s 컴퓨터의 문양 %s 보다 낮습니다 \n", shaping[cardtemp[flushhighindex]] ,shaping[cardtemp2[flushhighindex2]]);
+						printf("따라서 당신이 졌습니다 !!\n");
+						printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+						(*abc1).money += 2* (*abc).bet;
+					}
+
+				}
+				}
+				
+			}
+			if((*abc).score == 9 && (*abc1).score == 9 )
+			{
+				for(i = 0 ; i< 3; i++)
+				{
+					for( j = i + 1; j< 4 ; j++)
+					{
+						for(n = j + 1; n <5 ; n++)
+						{
+							if(cardcontrol[i] == cardcontrol[j] && cardcontrol[j] ==cardcontrol[n])
+							{
+											triplecard = cardcontrol[i];
+							}
+						}
+					}
+				}
+					for(i = 0 ; i< 3; i++)
+				{
+					for( j = i + 1; j< 4 ; j++)
+					{
+						for(n = j + 1; n <5 ; n++)
+						{
+							if(cardcontrol2[i] == cardcontrol2[j] && cardcontrol2[j] ==cardcontrol2[n])
+							{
+											triplecard2 = cardcontrol2[i];
+							}
+						}
+					}
+				}
+				if(triplecard > triplecard2)
+				{
+					printf("당신의 Full House 중 Triple 의 숫자는 %s 이고 컴퓨터는 %s이므로 당신이 이겼습니다!!\n",numbering[triplecard],numbering[triplecard2]);
+					printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+					(*abc1).money += 2* (*abc).bet;
+				}
+				if(triplecard < triplecard2)
+				{
+					printf("당신의 Full House 중 Triple 의 숫자는 %s 이고 컴퓨터는 %s이므로 당신이 졌습니다!!\n",numbering[triplecard],numbering[triplecard2]);
+					printf("당신은 %d $ 의 돈을 잃었습니다 \n",(*abc).bet);
+					(*abc1).money += 2* (*abc).bet;
+				}
+			}
+				if((*abc).score == 10 && (*abc1).score == 10)
+				{
+				 for(i = 0 ; i < 2; i++)
+				 {
+					 for(j = i +1; j <3; j++)
+					 {
+						 for(n = j +1; n <4 ; n++)
+						 {
+							 for( k = n +1 ; k <5; k++)
+							 {
+								 if(cardcontrol[i] == cardcontrol[j] && cardcontrol[j] == cardcontrol[n] && cardcontrol[n] == cardcontrol[k]) 
+								 {
+									 triplecard = cardcontrol[i];
+								 }
+							 }
+						 }
+					 }
+				 }
+				 for(i = 0 ; i < 2; i++)
+				 {
+					 for(j = i +1; j <3; j++)
+					 {
+						 for(n = j +1; n <4 ; n++)
+						 {
+							 for( k = n +1 ; k <5; k++)
+							 {
+								 if(cardcontrol2[i] == cardcontrol2[j] && cardcontrol2[j] == cardcontrol2[n] && cardcontrol2[n] == cardcontrol2[k]) 
+								 {
+									 triplecard2 = cardcontrol2[i];
+								 }
+							 }
+						 }
+					 }
+				 }
+				 if(triplecard > triplecard2)
+				 {
+					 printf("당신의 Fourcard 숫자 %s 가 컴퓨터의 Fourcard 숫자 %s 보다 높습니다\n",numbering[triplecard],numbering[triplecard2]);
+					 printf("따라서 당신이 이겼습니다 !!\n");
+					 printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+					 (*abc).money += 2* (*abc).bet;
+				 }
+				 if(triplecard < triplecard2)
+				 {
+					 printf("당신의 Fourcard 숫자 %s 가 컴퓨터의 Fourcard 숫자 %s 보다 낮습니다\n",numbering[triplecard],numbering[triplecard2]);
+					 printf("따라서 당신이 졌습니다 !!\n");
+					 printf("당신은 %d $ 의 돈을 잃었습니다 \n",(*abc).bet);
+					 (*abc1).money += 2* (*abc).bet;
+				 }
+				}
+				if((*abc).score == 11 && (*abc1).score == 11)
+				{
+					straighthighcard = cardcontrol[0];
+					for(i = 0 ; i < 5; i++)
+					{
+						if(cardcontrol[i] > straighthighcard)
+						{
+							straighthighcard = cardcontrol[i];
+						}
+					}
+					straighthighcard2 = cardcontrol2[0];
+					for(i = 0 ; i < 5; i++)
+					{
+						if(cardcontrol2[i] > straighthighcard2)
+						{
+							straighthighcard2 = cardcontrol2[i];
+						}
+					}
+					if(straighthighcard > straighthighcard2)
+					{
+						printf(" 당신의 Straight Flush 의 가장 높은 숫자는 %s이고 컴퓨터는 %s 입니다 !! \n",numbering[straighthighcard],numbering[straighthighcard2]);
+						printf(" 따라서 당신이 이겼습니다 !!\n");
+						printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+					    (*abc).money += 2* (*abc).bet;
+					}
+					if(straighthighcard < straighthighcard2)
+					{
+						printf(" 당신의 Straight Flush 의 가장 높은 숫자는 %s이고 컴퓨터는 %s 입니다 !! \n",numbering[straighthighcard],numbering[straighthighcard2]);
+						printf(" 따라서 당신이 졌습니다 !!\n");
+						printf("당신은 %d $ 의 돈을 잃었습니다 \n",(*abc).bet);
+					    (*abc1).money += 2* (*abc).bet;
+					}
+					if(straighthighcard == straighthighcard2)
+					{
+						printf("숫자가 모두 같으므로 모양으로 비교합니다\n");
+						if(cardtemp[0] > cardtemp2[0])
+						{
+							printf("당신과 컴퓨터의 숫자가 모두 같고 당신은 %s Straightflush 이고 컴퓨터는 %s Straightflush ",shaping[cardtemp[0]], shaping[cardtemp2[0]]);
+							printf(" 따라서 당신이 이겼습니다 !!\n");
+							printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+							(*abc).money += 2* (*abc).bet;
+						}
+							if(cardtemp[0] < cardtemp2[0])
+						{
+							printf("당신과 컴퓨터의 숫자가 모두 같고 당신은 %s Straightflush 이고 컴퓨터는 %s Straightflush ",shaping[cardtemp[0]], shaping[cardtemp2[0]]);
+							printf(" 따라서 당신이 졌습니다 !!\n");
+							printf("당신은 %d $ 의 돈을 잃었습니다 \n",(*abc).bet);
+							(*abc1).money += 2* (*abc).bet;
+						}
+					}
+				}
+				if((*abc).score == 12 && (*abc1).score == 12)
+				{
+					if(cardtemp[0] > cardtemp2[0])
+					{
+						printf("당신은 %s Back Straight Flush 이고 컴퓨터는 %s Back Straight Flush\n", shaping[cardtemp[0]], shaping[cardtemp2[0]]);
+						printf(" 따라서 당신이 이겼습니다 !!\n");
+						printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+						(*abc).money += 2* (*abc).bet;
+					}
+					if(cardtemp[0] < cardtemp2[0])
+					{
+						printf("당신은 %s Back Straight Flush 이고 컴퓨터는 %s Back Straight Flush\n", shaping[cardtemp[0]], shaping[cardtemp2[0]]);
+						printf(" 따라서 당신이 졌습니다 !!\n");
+						printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+						(*abc1).money += 2* (*abc).bet;
+					}
+				}
+				if((*abc).score == 13 && (*abc1).score == 13)
+				{
+					if(cardtemp[0] > cardtemp2[0])
+					{
+						printf("당신은 %s Royal Straight Flush 이고 컴퓨터는 %s Back Straight Flush\n", shaping[cardtemp[0]], shaping[cardtemp2[0]]);
+						printf(" 따라서 당신이 이겼습니다 !!\n");
+						printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+						(*abc).money += 2* (*abc).bet;
+					}
+					if(cardtemp[0] < cardtemp2[0])
+					{
+						printf("당신은 %s Royal Straight Flush 이고 컴퓨터는 %s Back Straight Flush\n", shaping[cardtemp[0]], shaping[cardtemp2[0]]);
+						printf(" 따라서 당신이 졌습니다 !!\n");
+						printf("당신은 %d $ 의 돈을 땄습니다 \n",(*abc).bet);
+						(*abc1).money += 2* (*abc).bet;
+					}
+				}
+				}
+
+	}
+	
+	
+						
+
+
+
+void giving(struct gaming *abc,struct gaming *abc1)
+
+{
+
+int i;
+
+int j;
+
+int cardarray[10];
+
+i =0;
+
+j =0;
+
+srand((unsigned)time(NULL));
+
+
+
+
+for(i = 0 ; i <10; i ++)
+{
+	cardarray[i] = (rand() %52);
+}
+
+//카드에 값을 넣는다.
+
+for(i = 0 ; i < 10; i++)
+{
+	for(j =i+1; j< 10; j++)
+	{
+
+	if(cardarray[i]==cardarray[j])
+	{
+		while(cardarray[i]==cardarray[j])
+		{
+			 cardarray[i] = (rand() %52);
+		}
+	}
+}
+}
+
+
+
+for(i=0; i<10; i++)
+
+{
+
+if(i<=4){
+(*abc).cardnum[i] = cardarray[i];
+}
+if(i>4)
+{
+ (*abc1).cardnum[(i-5)] = cardarray[i];
+}
+}
+
+//카드를 플레이어에게 주었다.
+
+printf("======카드셔플이 완료되었습니다=======\n");
+/*
+for(i = 0; i< 5 ; i++)
+
+{
+
+printf("플레이어의 카드%d  %d\n",(*abc).cardnum[i]/13,(*abc).cardnum[i]%13);
+
+}
+
+for(i = 0; i< 5 ; i++)
+
+{
+
+printf("컴퓨터의 카드%d    %d\n",(*abc1).cardnum[i]/13,(*abc1).cardnum[i]%13);
+
+}
+*/
+
+
+
+}
+
+void opencard(struct gaming *abc, struct gaming *abc1)
+
+{
+
+int i;
+
+int temp;
+
+int control;
+
+temp =0;
+
+control = 0;
+
+i =0;
+
+for(i = 0; i< 5; i++)
+
+{
+
+temp=(*abc).cardnum[i]/13;
+
+control = (*abc).cardnum[i]%13;
+
+(*abc).shape[temp][control] = 1;
+
+temp=(*abc1).cardnum[i]/13;
+
+control = (*abc1).cardnum[i]%13;
+
+(*abc1).shape[temp][control] = 1;
+
+}
+
+}
+
+void cardshowing (struct gaming *abc , struct gaming *abc1)
+	
+{   char yes;
+    
+    int temp[5];
+	int control[5];
+	int temp2[5];
+	int control2[5];
+	int i;
+	
+	char shaping[4][10] = {
+		{"♣\0"},
+		{"♥\0"},
+		{"◆\0"},
+		{"♠\0"},
+	};
+	char numbering[13][5] = {
+		
+		{" 2\0"},
+		{" 3\0"},
+		{" 4\0"},
+		{" 5\0"},
+		{" 6\0"},
+		{" 7\0"},
+		{" 8\0"},
+		{" 9\0"},
+		{"10\0"},
+		{" J\0"},
+		{" Q\0"},
+		{" K\0"},
+		{" A\0"},
+	};
+	for (i = 0; i < 5; i++)
+	{
+		temp[i] = (*abc).cardnum[i]/13;
+		control[i] = (*abc).cardnum[i]%13;
+		temp2[i] = (*abc1).cardnum[i]/13;
+		control2[i] =(*abc1).cardnum[i]%13;
+	}
+	yes = 'n';
+	(*abc).bet = 1000;
+	(*abc).userbet = 0;
+	printf("==당신의 돈 : %d==\n", (*abc).money);
+	printf("==컴퓨터의 돈 : %d==\n", (*abc1).money);
+	printf("==배팅할 액수를 설정하세요!!!==\n");
+	scanf("%d",&(*abc).bet,1);
+	while((*abc).money - (*abc).bet < 0)
+	{
+		printf("당신은 돈이 모자랍니다 다시 입력하세요!!\n");
+		scanf("%d",&(*abc).bet);
+	}
+	while((*abc).money -(*abc).bet ==0)
+	{
+		printf("돈을 다걸어버리면 카드를더받고 배팅할수가 없습니다 !! 다시입력하세요!! \n");
+		scanf("%d",&(*abc).bet,1);
+	}
+
+(*abc).money = (*abc).money - (*abc).bet;
+(*abc1).money = (*abc1).money - (*abc).bet;
+
+printf("컴퓨터의 카드 컴퓨터가 가지고있는 돈 : %d $                     \n",(*abc1).money);
+printf("□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□\n");
+printf("■                                                              ■\n",(*abc1).money);
+printf("□┏━━━━┓┏━━━━┓                                      □\n");
+printf("■┃%s      ┃┃%s      ┃                                      ■\n",shaping[temp2[0]],shaping[temp2[1]]);
+printf("□┃%s      ┃┃%s      ┃                                      □\n",numbering[control2[0]],numbering[control2[1]]);
+printf("■┃        ┃┃        ┃                                      ■\n");
+printf("□┃        ┃┃        ┃                                      □\n");
+printf("■┃      %s┃┃     %s ┃                                      ■\n",shaping[temp2[0]],shaping[temp2[1]]);
+printf("□┗━━━━┛┗━━━━┛                                      □\n");
+printf("□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□\n");
+printf("당신의 카드 당신이 가지고있는 돈 : %d $ 현재 배팅한금액 : %d\n",(*abc).money,(*abc).bet);
+printf("□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□\n");
+printf("■                                                              ■\n",(*abc).money);
+printf("□┏━━━━┓┏━━━━┓                                      □\n");
+printf("■┃%s      ┃┃%s      ┃                                      ■\n",shaping[temp[0]],shaping[temp[1]]);
+printf("□┃  %s    ┃┃  %s    ┃                                      □\n",numbering[control[0]],numbering[control[1]]);
+printf("■┃        ┃┃        ┃                                      ■\n");
+printf("□┃        ┃┃        ┃                                      □\n");
+printf("■┃      %s┃┃     %s ┃                                      ■\n",shaping[temp[0]],shaping[temp[1]]);
+printf("□┗━━━━┛┗━━━━┛                                      □\n");
+printf("□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□\n");
+
+scanf("%c",&(*abc).secondgameyes);
+printf("==계속 배팅하시겠습니까??==\n");
+printf("==하시려면 y를 입력하세요!!==\n");
+scanf("%c",&(*abc).secondgameyes);
+
+if((*abc).secondgameyes == 'y' || (*abc).secondgameyes == 'Y')
+{
+	printf("==얼마를 거시겠습니까?? 당신의 돈 : %d==\n",(*abc).money);
+scanf_s("%d",&(*abc).userbet,1);
+while((*abc).money - (*abc).userbet <0)
+{
+	printf(" 가진돈이 모자랍니다 다시 입력하세요!! 당신의 돈 : %d\n,",(*abc).money);
+	scanf("%d",&(*abc).userbet,1);
+}
+(*abc).money = (*abc).money - (*abc).userbet;
+(*abc1).money = (*abc1).money - (*abc).userbet;
+	(*abc).bet = (*abc).userbet + (*abc).bet;
+	printf("==카드를 세장더 오픈 합니다==\n");
+
+printf("컴퓨터의 카드 컴퓨터가 가지고있는 돈 : %d $                     \n",(*abc1).money);
+printf("□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■\n");
+printf("□┏━━━━┓┏━━━━┓┏━━━━┓┏━━━━┓┏━━━━┓■\n");
+printf("■┃%s      ┃┃%s      ┃┃%s      ┃┃%s      ┃┃%s      ┃□\n",shaping[temp2[0]],shaping[temp2[1]],shaping[temp2[2]],shaping[temp2[3]],shaping[temp2[4]]);
+printf("□┃  %s    ┃┃  %s    ┃┃  %s    ┃┃  %s    ┃┃  %s    ┃■\n",numbering[control2[0]],numbering[control2[1]],numbering[control2[2]],numbering[control2[3]],numbering[control2[4]]);
+printf("■┃        ┃┃        ┃┃        ┃┃        ┃┃        ┃□\n");
+printf("□┃        ┃┃        ┃┃        ┃┃        ┃┃        ┃■\n");
+printf("■┃      %s┃┃     %s ┃┃     %s ┃┃     %s ┃┃     %s ┃□\n",shaping[temp2[0]],shaping[temp2[1]],shaping[temp2[2]],shaping[temp2[3]],shaping[temp2[4]]);
+printf("□┗━━━━┛┗━━━━┛┗━━━━┛┗━━━━┛┗━━━━┛■\n");
+printf("□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■\n");
+printf("당신의 카드 당신이 가지고있는 돈 : %d $ 현재 배팅한금액 : %d $\n",(*abc).money,(*abc).bet);
+printf("□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■\n");
+printf("□┏━━━━┓┏━━━━┓┏━━━━┓┏━━━━┓┏━━━━┓■\n");
+printf("■┃%s      ┃┃%s      ┃┃%s      ┃┃%s      ┃┃%s      ┃□\n",shaping[temp[0]],shaping[temp[1]],shaping[temp[2]],shaping[temp[3]],shaping[temp[4]]);
+printf("□┃  %s    ┃┃  %s    ┃┃  %s    ┃┃  %s    ┃┃  %s    ┃■\n",numbering[control[0]],numbering[control[1]],numbering[control[2]],numbering[control[3]],numbering[control[4]]);
+printf("■┃        ┃┃        ┃┃        ┃┃        ┃┃        ┃□\n");
+printf("□┃        ┃┃        ┃┃        ┃┃        ┃┃        ┃■\n");
+printf("■┃      %s┃┃     %s ┃┃     %s ┃┃     %s ┃┃     %s ┃□\n",shaping[temp[0]],shaping[temp[1]],shaping[temp[2]],shaping[temp[3]],shaping[temp[4]]);
+printf("□┗━━━━┛┗━━━━┛┗━━━━┛┗━━━━┛┗━━━━┛■\n");
+printf("□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■\n");
+}
+else
+{
+printf("==배팅 포기==\n");
+(*abc1).money = (*abc1).money +2 * (*abc).bet;
+printf("==당신의 돈 : %d==\n", (*abc).money);
+printf("==컴퓨터의 돈 : %d==\n", (*abc1).money);
+}
+
+}
+
+
+
+
+
+
+void scorecard(struct gaming *abc, struct gaming *abc1)
+
+{
+
+int flushset;
+
+int cardsum;
+
+int cardsums;
+
+int cardsums2;
+
+int cardsum2;
+
+int onepair,twopair,tripple,fourcard,straight,backstraight,mountain,flush,fullhouse,
+
+straightflush,backstraightflush,royalstraightflush;
+
+int onepair2,twopair2,tripple2,fourcard2,straight2,backstraight2,mountain2,flush2,fullhouse2,
+
+straightflush2,backstraightflush2,royalstraightflush2;
+
+int i;
+
+int j;
+
+int control;
+
+int setarray[13];
+
+int setarray2[13];
+
+int grade;
+
+int highcard;
+
+int highcard2;
+
+int control2;
+
+int seed1,seed2,seed3;
+
+int backcontrol;
+
+
+seed1,seed2,seed3 = 0;
+
+onepair,twopair,tripple,fourcard,straight,backstraight,mountain,flush,fullhouse,
+
+straightflush,backstraightflush,royalstraightflush = 0;
+
+onepair2,twopair2,tripple2,fourcard2,straight2,backstraight2,mountain2,flush2,fullhouse2,
+
+straightflush2,backstraightflush2,royalstraightflush2 = 0;
+
+flushset = 0;
+
+grade = 0;
+
+highcard =1;
+
+highcard2=1;
+
+control =0;
+
+control2 = 0;
+
+cardsum = 0;
+
+cardsums = 0;
+
+cardsum2 = 1;
+
+cardsums2 = 1;
+
+backcontrol = 0;
+
+j =0;
+
+i =0;
+
+for (j =0; j<13; j++){
+
+for(i =0; i<4; i++)
+
+{
+
+cardsum = cardsum + (*abc).shape[i][j];
+
+}
+
+setarray[j] = cardsum;
+
+cardsum = 0;
+
+}
+
+for(i = 0; i<13 ; i++)
+
+{
+
+if(setarray[i] == 2)
+
+{
+
+cardsum2 = cardsum2 * setarray[i];
+
+}
+
+if(setarray[i] == 3)
+
+{
+
+cardsum2 = cardsum2 * setarray[i];
+
+}
+
+if(setarray[i] == 4)
+
+{
+
+cardsum2 = cardsum2 * setarray[i];
+
+cardsum2 = cardsum2 * 2;
+
+}
+
+if(setarray[i] == 5)
+
+{
+
+cardsum2 = cardsum2 * setarray[i];
+
+}
+
+}
+
+while(control <9)
+
+{
+
+for(i=control; i<control+5; i++)
+
+{
+
+highcard = highcard * setarray[i];
+
+}
+
+if(highcard == 1)
+
+{
+
+seed1 = 1;
+
+grade = control;
+
+control2 =control;
+
+//스트레이트를 판단한다.
+
+//여기서 로얄 을 따지기위해 control 을 grade로 받는다.
+
+break;
+}
+
+else{
+highcard = 1;
+}
+control ++;
+
+}
+
+//스트레이트를 따진다.
+
+for(i=0; i<4; i++)
+
+{
+
+for(j=control2; j<control2+5; j++)
+
+{
+
+highcard2 = highcard2 * (*abc).shape[i][j];
+
+}
+
+if(highcard2 ==1){
+
+seed2 = 1;
+
+break;
+
+}
+
+else
+
+{
+
+highcard2 = 1;
+
+}
+
+}
+
+for(i = 0; i<4; i++)
+
+{
+
+for(j=0; j<13; j++)
+
+{
+
+flushset = flushset + (*abc).shape[i][j];
+
+}
+
+if(flushset ==5)
+
+{
+
+seed3 = 1;
+
+break;
+
+}
+
+else
+
+{
+
+flushset = 0;
+
+}
+
+}
+
+
+/*테스팅출력for(i = 0; i < 13; i++)
+{
+	printf("%d", setarray[i]);
+}
+*/
+if (setarray[0] * setarray[1] * setarray[2] * setarray[3] * setarray[12] == 1)
+{
+	backcontrol = 1;
+}
+
+
+
+
+if(seed1==1&&seed2 == 1&& grade ==8){
+
+printf("당신의패가Royal Straight Flush입니다!!!!\n");
+	(*abc).score = 13;
+royalstraightflush = 1;}
+
+if(seed1==1 &&seed2 == 1&& seed3==1 &&grade!=8){
+	(*abc).score = 12;
+printf("당신의 패가= Straight Flush입니다!!!!\n");	
+straightflush = 1;}
+if(backcontrol ==1 && seed3 ==1){
+	(*abc).score = 11;
+printf("당신의패가 =Back Straight Flush=입니다!!!!\n");
+
+backstraightflush =1;}
+
+if(seed2!=1&&seed1 ==1&&grade==8){
+
+printf("당신의 패가 =Mountain=입니다!!!!\n");
+	(*abc).score = 7;
+mountain = 1;}
+
+if(backcontrol == 1&& seed3 !=1){
+	(*abc).score = 6;
+printf("당신의 패가 =Back Straight=입니다!!\n");
+
+backstraight = 1;}
+
+if(seed1==1&&seed2!=1&&grade!=0&&grade!=8){
+	(*abc).score = 5;
+printf("당신의 패가 =Straight=입니다!!!!\n");
+
+}
+
+if(seed3 ==1&&seed1!=1&&backcontrol != 1){
+	(*abc).score = 8;
+printf("당신의 패가 =Flush= 입니다!!\n");
+
+flush = 1;}
+
+if(cardsum2 == 2)
+
+{
+
+onepair = 1;
+(*abc).score = 2;
+printf("당신은 = One Pair =입니다\n");
+
+}
+
+if(cardsum2 == 3)
+
+{
+	(*abc).score = 4;
+tripple = 1;
+
+printf("당신은 = Tripple =입니다\n");
+
+}
+
+
+
+
+if(cardsum2 == 4)
+
+{
+
+twopair = 1;
+
+printf("당신은 =Two Pair=입니다\n");
+(*abc).score = 3;
+}
+
+
+
+
+if(cardsum2 == 8)
+{
+fourcard = 1;
+(*abc).score = 10;
+printf("당신은= Four Card =입니다\n");
+}
+if(cardsum2 == 6)
+{
+fullhouse = 1;
+(*abc).score = 9;
+printf("당신은 = Full House = 입니다\n");
+}
+if((*abc).score == 1)
+{
+	printf("당신의 족보는 아무것도 아닙니다...\n");
+}
+
+//플레이어의 카드를 검사하였다 이번엔 컴퓨터의 카드를 검사하자
+
+seed3 = 0;
+seed2 = 0;
+    seed1= 0;
+flushset = 0;
+grade = 0;
+highcard =1;
+highcard2=1;
+control =0;
+control2 = 0;
+backcontrol = 0;
+j =0;
+i =0;
+for (j =0; j<13; j++){
+for(i =0; i<4; i++)
+{
+cardsums = cardsums + (*abc1).shape[i][j];
+}
+setarray2[j] = cardsums;
+cardsums = 0;
+}
+for(i = 0; i<13 ; i++)
+{
+if(setarray2[i] == 2)
+{
+cardsums2 = cardsums2 * setarray2[i];
+}
+if(setarray2[i] == 3)
+{
+cardsums2 = cardsums2 * setarray2[i];
+}
+if(setarray2[i] == 4)
+{
+cardsums2 = cardsums2 * setarray2[i];
+cardsums2 = cardsums2 * 2;
+}
+if(setarray2[i] == 5)
+{
+cardsums2 = cardsums2 * setarray2[i];
+}
+}
+
+
+
+
+if(cardsums2 == 2)
+{
+	(*abc1).score = 2;
+onepair2 = 1;
+printf("컴퓨터가 = One Pair =입니다\n");
+}
+if(cardsums2 == 3)
+{
+tripple2 = 1;
+(*abc1).score = 4;
+printf("컴퓨터가 = Tripple =입니다\n");
+
+}
+
+if(cardsums2 == 4)
+
+{
+
+twopair2 = 1;
+
+printf("컴퓨터가 = Two Pair =입니다\n");
+(*abc1).score = 3;
+}
+
+if(cardsums2 == 8)
+
+{
+
+fourcard2 = 1;
+
+printf("컴퓨터가 = Four Card = 입니다\n");
+(*abc1).score = 10;
+}
+
+if(cardsums2 == 6)
+{
+fullhouse2 = 1;
+(*abc1).score = 9;
+printf("컴퓨터가 = Full House = 입니다\n");
+}
+/*for(i = 0; i < 13; i++)
+{
+	printf("%d", setarray2[i]);
+}
+*/
+if (setarray2[0] * setarray2[1] * setarray2[2] * setarray2[3] * setarray2[12] == 1)
+{
+	backcontrol = 1;
+}
+
+
+while(control <9)
+{
+for(i=control; i<control+5; i++)
+{
+highcard = highcard * setarray2[i];
+}
+if(highcard == 1)
+{
+seed1 = 1;
+grade = control;
+control2 = control;
+//여기서 플러쉬류를 따지기위해 control 을 grade로 받는다.
+break;
+}
+else
+highcard =1;
+
+control ++;
+}
+for(i=0; i<4; i++)
+{
+for(j=control2; j<control2+5; j++)
+{
+highcard2 = highcard2 * (*abc1).shape[i][j];
+}
+if(highcard2 ==1)
+{
+seed2 = 1;
+break;
+}
+else
+highcard2 = 1;
+}
+
+for(i = 0; i<4; i++)
+{
+for(j=0; j<13; j++)
+{
+flushset = flushset + (*abc1).shape[i][j];
+}
+if(flushset ==5)
+{
+seed3 = 1;
+break;
+}
+else
+{
+flushset = 0;
+}
+}
+if(seed1==1&&seed2 == 1&& grade ==8){
+	(*abc1).score = 13;
+printf("컴퓨터의 패가 =Royal Straight Flush = 입니다!!!!\n");
+royalstraightflush2 = 1;}
+if(seed1==1&&seed2 == 1&&grade!=0&&grade!=8){
+	(*abc1).score = 11;
+printf("컴퓨터의 패가 = Straight Flush = 입니다!!!!\n");
+straightflush2 = 1;}
+if(backcontrol == 1 && seed3 == 1){
+	(*abc1).score = 12;
+printf("컴퓨터의 패가 = Back Straight Flush =입니다!!!!\n");
+backstraightflush2 =1;}
+if(seed2!=1&&seed1 ==1&&grade==8){
+	(*abc1).score = 7;
+printf("컴퓨터의 패가 = Mountain = 입니다!!!!\n");
+mountain2 = 1;}
+if(backcontrol == 1 && seed3 != 1){
+	(*abc1).score = 6;
+printf("컴퓨터의 패가 = BackStraight = 입니다!!\n");
+backstraight2 = 1;}
+if(seed1==1&&seed2!=1&&grade!=0&&grade!=8){
+	(*abc1).score = 5;
+printf("컴퓨터의 패가 = Straight =입니다!!!!\n");
+}
+if(seed3 ==1 &&seed1!=1){
+	(*abc1).score = 8;
+printf("컴퓨터의 패가 = Flush = 입니다!!\n");
+flush2 = 1;}
+if ( (*abc1).score == 1 )
+{
+	printf("컴퓨터의 족보는 아무것도 아닙니다!\n");
+}
+}
+
+
+int main()
+
+{
+int playercounting = 1;
+int player[5001];
+int playerwin[5001];
+int playerlose[5001];
+int playerindex[5001];
+int maxplayer= 0;
+int result;
+struct gaming p1;
+struct gaming c;
+int i;
+int j;
+char yes;
+char scoreboard = 'n';
+int n = 1;
+int startmoney;
+j =0;
+i =0;
+for(i = 0; i<5; i++)
+{
+p1.cardnum[i] = 0;
+c.cardnum[i] = 0;
+}
+for(i=0 ; i<4 ; i++)
+{
+for(j=0 ; j<13; j++)
+{
+p1.shape[i][j] = 0;
+c.shape[i][j] = 0;
+}
+}
+yes = 'n';
+p1.secondgameyes = 'n';
+p1.money = 0;
+p1.counting = 1;
+c.money = 0;
+p1.score = 1;
+c.score = 1;
+p1.win = 0;
+p1.lose = 0;
+c.win = 0;
+c.lose = 0;
+p1.sumofmoney = 0;
+c.sumofmoney = 0;
+for(i = 0; i < 5001; i++)
+{
+player[i] = 0;
+playerwin[i] =0;
+playerlose[i] = 0;
+}
+for(i = 1 ; i < 5001; i++)
+{
+	playerindex[i] = i;
+}
+
+
+
+//p1은 사람을 의미 ,c 는 컴퓨터를 의미한다.
+
+//┏┓┛┗┃━
+printf("             ■■■■■■■■■■■■■■■■■■■■■■■■■■\n");
+printf("             ■ 인천대학교 컴퓨터 공학부 201201495 문성욱 만듬  ■\n");
+printf("             ■       incheon national university              ■\n");
+printf("             ■      computer engineering 201201495            ■\n");
+printf("             ■               CARD GAME                        ■\n");
+printf("             ■■■■■■■■■■■■■■■■■■■■■■■■■■\n");
+printf("                   설명서를 보시겠습니까?? 보려면 y를 입력하세요!   \n");
+printf("                                                \n");
+scanf("%c",&yes);
+if(yes == 'y' || yes == 'Y')
+{
+
+	printf("          ------------------------------------------------------\n");
+	printf("          -          스페이드 > 다이아 > 하트 > 클로버           -\n");
+	printf("          -                  족보 > 숫자 > 모양                 -\n");
+	printf("          - 1st  Royal Straight Flush                           -\n");
+	printf("          - 2nd  Back Straight Flush                            -\n");
+	printf("          - 3rd  Straight Flush                                 -\n");
+	printf("          - 4th  Four Card                                      -\n");
+	printf("          - 5th  Full House                                     -\n");
+	printf("          - 6th  Flush                                          -\n");
+	printf("          - 7th  Mountain                                       -\n");
+	printf("          - 8th  Back Straight                                  -\n");
+	printf("          - 9th  Straight                                       -\n");
+	printf("          - 10th Triple                                         -\n");
+	printf("          - 11th Two Pair                                       -\n");
+	printf("          - 12th One Pair                                       -\n");
+	printf("          - 13th 아무것도 아닌패                                 -\n");
+	printf("          파산시 1패 컴퓨터가 파산할시 1승                        \n"); 
+	printf("          -------------------------------------------------------\n");
+	
+}
+printf("                         몇사람이 게임을 합니까?? 5000명까지 플레이가능 합니다");
+scanf("%d",&maxplayer);
+while(maxplayer > 5000)
+{
+	printf("            5000명이상 게임을 플레이할수 없습니다           ");
+	printf("\n");
+	printf("                      다시 입력 하세요 !!                  ");
+	scanf("%d",&maxplayer);
+}
+
+printf("                           시작하려면 y를 입력하세요!!                   \n");
+
+scanf("%c",&yes);
+
+while(maxplayer -playercounting >= 0)
+{
+	p1.sumofmoney = 0;
+	c.sumofmoney = 0;
+p1.counting = 1;
+p1.win = 0;
+p1.lose = 0;
+c.win = 0;
+c.lose = 0;
+j =0;
+i =0;
+for(i = 0; i<5; i++)
+{
+p1.cardnum[i] = 0;
+c.cardnum[i] = 0;
+}
+for(i=0 ; i<4 ; i++)
+{
+for(j=0 ; j<13; j++)
+{
+p1.shape[i][j] = 0;
+c.shape[i][j] = 0;
+}
+}
+p1.score = 1;
+c.score = 1;
+	printf("                  %d 번째 PLAYER가 게임을 시작합니다 !!                 ",playercounting);
+	printf("\n");
+printf("                           시작하려면 y를 입력하세요!!                     \n");
+scanf("%c",&yes);
+while(yes=='y' || yes =='Y')
+{
+
+srand((unsigned)time(NULL));
+
+
+j =0;
+
+i =0;
+
+for(i = 0; i<5; i++)
+
+{
+
+p1.cardnum[i] = 0;
+
+c.cardnum[i] = 0;
+
+}
+
+for(i=0 ; i<4 ; i++)
+{
+for(j=0 ; j<13; j++)
+{
+p1.shape[i][j] = 0;
+c.shape[i][j] = 0;
+}
+}
+p1.score = 1;
+c.score = 1;
+if(p1.money == 0 || c.money ==0)
+{
+	printf("   현재 Player%d 의 %d 번째 판입니다 전적은  %d승 %d 패 입니다\n",playercounting,p1.counting,p1.win,p1.lose);
+	printf("\n");
+	printf("                   새로운게임을 시작합니다 !!\n");
+	printf("\n");
+	printf("                    초기자본금을 설정하세요!!\n");
+	scanf("%d",&startmoney);
+	p1.money = startmoney;
+	c.money = startmoney;
+}
+
+giving(&p1,&c);
+opencard(&p1,&c);
+cardshowing(&p1,&c);
+
+if(p1.secondgameyes == 'y' || p1.secondgameyes =='Y')
+{
+scorecard(&p1,&c);
+winlose(&p1,&c);
+}
+if(p1.money <= 0 || c.money <= 0)
+{
+ if(p1.money <= 0)
+{
+	printf("                             당신은 파산했습니다 \n");
+	printf("\n");
+	printf("                             당신은 1패가 추가됩니다 \n");
+	p1.sumofmoney = p1.sumofmoney + (p1.money - startmoney);
+	c.sumofmoney = c.sumofmoney + (c.money - startmoney);
+	p1.lose =p1.lose + 1;
+	c.win =c.win + 1;
+	printf("          점수판을 보시거나 게임을 다음 player에게 넘기려면 y를 입력하세요!!\n");
+	printf("\n");
+	printf("            당신의 다음 게임을 시작하려면 y이외의 아무키나 입력하세요!!\n");
+	scanf("%c",&scoreboard);
+	scanf("%c",&scoreboard);
+	p1.counting++;
+ }
+				
+  if(c.money <= 0)
+{
+	printf("                             컴퓨터가 파산했습니다 \n");
+	printf("\n");
+		printf("                         당신은 1승이 추가됩니다\n");
+	p1.sumofmoney = p1.sumofmoney + (p1.money - startmoney);
+	c.sumofmoney = c.sumofmoney + (c.money - startmoney);
+	p1.win =p1.win + 1;
+	c.lose =c.lose + 1;
+	printf("             점수판을 보시거나 게임을 다음 player에게 넘기려면 y를 입력하세요!!\n");
+	printf("\n");
+	printf("               당신의 다음 게임을 시작하려면 y이외의 아무키나 입력하세요!!\n");
+	scanf("%c",&scoreboard);
+	scanf("%c",&scoreboard);
+	p1.counting++;
+  }
+	if(scoreboard == 'y' || scoreboard == 'Y')
+		{
+	printf("                        점           수          판          \n");
+	printf("                        승        패            누적액      \n");
+	printf("        COMPUTER        %d        %d             %d            \n",c.win , c.lose,c.sumofmoney);
+	printf("          당신          %d        %d             %d             \n",p1.win, p1.lose,p1.sumofmoney);
+	printf("           PLAYER %d  의 %d번째 게임을 시작하시려면 y를 입력하세요!!\n",playercounting,p1.counting);
+	printf("\n");
+	printf                     ("다음 PLAYER로 게임을 넘기시려면 y이외의 아무키나 입력하세요!! \n");
+	scanf("%c",&yes);
+	scanf("%c",&yes);
+	if(yes != 'y' && yes != 'Y')
+	{
+		player[playercounting] = p1.sumofmoney;
+		playerwin[playercounting] = p1.win;
+		playerlose[playercounting] = p1.lose;
+		playercounting++;
+	}
+	}
+  
+}
+else
+{
+	printf("       컴퓨터와 당신중 아무도 파산하지 않았습니다 다음배팅을 시작합니다 !!\n");
+	printf("\n");
+}
+      
+
+
+}
+
+}
+		
+		if((maxplayer - playercounting) == -1)
+		{
+			for ( i = 1; i<maxplayer; i++)
+			{
+				for( j = i+1 ; j <maxplayer +1; j++)
+				{
+						if(player[i] <player[j])
+						{
+							result = playerindex[i];
+							 playerindex[i] = playerindex[j];
+							playerindex[j] = result;
+						}
+					
+						if(player[i] == player[j])
+						{
+							if(playerlose[i] > playerlose[j])
+							{
+								//empty;
+							}
+							if(playerlose[i] < playerlose[j])
+							{
+								result = playerindex[i];
+								playerindex[i] = playerindex[j];
+								playerindex[j] = result;
+							}			
+							if(playerlose[i] == playerlose[j])
+							{
+								if(playerwin[i] > playerwin[j])
+								{
+									result = playerindex[i];
+									playerindex[i] = playerindex[j];
+									playerindex[j] = result;
+								}
+								if(playerwin[i] < playerwin[j])
+								{
+									//empty
+								}
+							}
+						}
+				}
+			}
+		}
+
+		
+			   for(i = 1; i<maxplayer+1; i++)
+			   {
+printf("          %d 등    %d승   %d패   누적액 : %d   [%d PLAYER]          \n",i,playerwin[playerindex[i]],playerlose[playerindex[i]],player[playerindex[i]],playerindex[i]);
+			   }
+			   printf("              순위는  누적액 순입니다 !!\n");
+			   printf("\n");
+			   printf("              누적액이 같으면 더 많이 지고도 돈이 같은쪽이 순위가높습니다\n");
+			   printf("\n");
+			   printf("              누적액이 같고 패도 같으면 더 적게이기고도 돈이 같은쪽이 순위가 높습니다\n");
+			   printf("\n");
+
+		
+		
+
+		
+printf("                              모든 플레이어가 게임을 마쳤습니다         =\n");
+printf("\n");
+printf("                      =             게임을 종료하겠습니다           =\n");
+return 0;
+
+
+}

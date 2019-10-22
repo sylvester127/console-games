@@ -1,0 +1,37 @@
+﻿        -------------------------------------------------------
+        -                     Hand Raking                     -
+        -                                                     -
+        - 1st  Royal Straight Flush                           -
+        - A, K, Q, J, 10, all the same suit.                  -
+        -                                                     -
+        - 2nd  Straight Flush                                 -
+        - Five cards in a sequence, all in the same suit.     -
+        -                                                     -
+        - 3rd  Four Card                                      -
+        - All four cards of the same rank.                    -
+        -                                                     -
+        - 4th  Full House                                     -
+        - Three of a kind with a pair.                        -
+        -                                                     -
+        - 5th  Flush                                          -
+        - Any five cards of the same suit, but not in         -
+        - a sequence.                                         -
+        -                                                     -
+        - 6th  Straight                                       -
+        - Five cards in a sequence, but not of the same suit. -
+        -                                                     -
+        - 7th  Triple                                         -
+        - Three cards of the same rank.                       -
+        -                                                     -
+        - 8th  Two Pair                                       -
+        - Two different pairs.                                -
+        -                                                     -
+        - 9th  Pair                                           -
+        - Two cards of the same rank.                         -
+        -                                                     -
+        - 10th High Card                                      -
+        - When you haven't made any of the hands above,       -
+        - the highest card plays.                             -
+        - In the example below, the jack plays as             -
+        - the highest card.                                   -
+        -------------------------------------------------------
