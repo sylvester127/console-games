@@ -14,7 +14,7 @@ namespace MainApp
         private int attemptCount;
         private bool isGameActive;
         private Random random;
-        
+
         public UpDownGame()
         {
             random = new Random();
@@ -22,7 +22,8 @@ namespace MainApp
 
         public void Start()
         {
-            Console.WriteLine("업 다운 게임\n");
+            Console.WriteLine("업 다운 게임에 오신 것을 환영합니다!\n");
+            PrintGameRules();
 
             while (true)
             {
@@ -32,14 +33,25 @@ namespace MainApp
                 {
                     if (attemptCount == 0)
                     {
-                        Console.WriteLine("게임종료 : -1");
+                        Console.WriteLine("게임 종료 : -1");
                     }
 
-                    Console.Write("맞춰봐 : ");
-                    if (!int.TryParse(Console.ReadLine(), out player) || player == -1)
+                    Console.Write("맞춰봐 (1~100): ");
+                    var input = Console.ReadLine();
+                    if (input == null || !int.TryParse(input, out player))
+                    {
+                        Console.WriteLine("숫자를 입력하세요.");
+                        continue;
+                    }
+                    if (player == -1)
                     {
                         isGameActive = false;
                         break;
+                    }
+                    if (player < 1 || player > 100)
+                    {
+                        Console.WriteLine("1부터 100 사이의 숫자를 입력하세요.");
+                        continue;
                     }
 
                     attemptCount++;
@@ -65,7 +77,8 @@ namespace MainApp
                 }
 
                 Console.Write("다시 플레이 하시겠습니까? (y/n) : ");
-                if (Console.ReadLine().ToLower() != "y")
+                var retry = Console.ReadLine();
+                if (retry == null || retry.ToLower() != "y")
                 {
                     break;
                 }
@@ -77,15 +90,32 @@ namespace MainApp
         private void InitializeGame()
         {
             Console.Write("몇 번만에 맞출래 : ");
-            while (!int.TryParse(Console.ReadLine(), out maxAttempts) || maxAttempts <= 0)
+            while (true)
             {
-                Console.WriteLine("유효한 시도 횟수를 입력하세요.");
+                var input = Console.ReadLine();
+                if (input == null || !int.TryParse(input, out maxAttempts) || maxAttempts <= 0)
+                {
+                    Console.WriteLine("유효한 시도 횟수를 입력하세요.");
+                }
+                else
+                {
+                    break;
+                }
             }
 
             com = random.Next(1, 101); // 1부터 100까지의 랜덤 숫자 생성
             attemptCount = 0;
             isGameActive = true;
 
+            Console.WriteLine("==========================\n");
+        }
+
+        private void PrintGameRules()
+        {
+            Console.WriteLine("게임 규칙:");
+            Console.WriteLine("1. 1부터 100 사이의 숫자 중 컴퓨터가 고른 숫자를 맞추세요.");
+            Console.WriteLine("2. 시도 횟수를 정하고, 그 안에 맞추면 성공!");
+            Console.WriteLine("3. 숫자를 입력할 때 -1을 입력하면 게임이 종료됩니다.");
             Console.WriteLine("==========================\n");
         }
     }
