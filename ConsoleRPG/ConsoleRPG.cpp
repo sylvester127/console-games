@@ -1,35 +1,9 @@
-﻿#include <iostream>
-using namespace std;
-
-//#include "Character.h"
-//Character character;
-
+﻿#include "Game.h";
 
 int main()
 {   
-    cout << "Hello World!\n";
-    int a;
-    
-    //cin >> a;
-
-    //cout << a << "\n";
-
-    if (true) {
-        cout << "Hello Maple!\n";
-
-    }
-
-    /*while (1) {
-        
-    }
-
-    for (int i = 0; i < 10; i++) {
-        
-    }
-
-    do {
-    
-    } while (1);*/
+    Game game;
+    game.Run(); // 게임 시작
 
     return 0;
 }
