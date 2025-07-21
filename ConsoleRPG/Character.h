@@ -3,19 +3,19 @@
 
 #include <string>
 
-#include "Stats.h"  // Ãß°¡
+#include "Stats.h"  // ì¶”ê°€
 
 class Character {
 public:
-    Character();                         // ±âº» »ı¼ºÀÚ
-    Character(const std::string& name);  // ÀÌ¸§À¸·Î »ı¼º
+    Character();                         // ê¸°ë³¸ ìƒì„±ì
+    Character(const std::string& name);  // ì´ë¦„ìœ¼ë¡œ ìƒì„±
 
-    void DisplayStatus() const;          // »óÅÂ Ãâ·Â
-    void TakeDamage(int amount);         // ÇÇÇØ ÀÔ±â
-    void Heal(int amount);               // È¸º¹ÇÏ±â
-    bool IsAlive() const;                // »ì¾Æ ÀÖ´ÂÁö È®ÀÎ
-    void GainExp(int amount);            // °æÇèÄ¡ È¹µæ
-    void LevelUp();                      // ·¹º§ ¾÷ Ã³¸®
+    void DisplayStatus() const;          // ìƒíƒœ ì¶œë ¥
+    void TakeDamage(int amount);         // í”¼í•´ ì…ê¸°
+    void Heal(int amount);               // íšŒë³µí•˜ê¸°
+    bool IsAlive() const;                // ì‚´ì•„ ìˆëŠ”ì§€ í™•ì¸
+    void GainExp(int amount);            // ê²½í—˜ì¹˜ íšë“
+    void LevelUp();                      // ë ˆë²¨ ì—… ì²˜ë¦¬
 
     // Getter
     std::string GetName() const;
@@ -29,7 +29,7 @@ private:
     std::string name;
     Stats stats;
     static const int MAX_LEVEL = 10;
-    static const int expTable[MAX_LEVEL];  // °æÇèÄ¡ Å×ÀÌºí
+    static const int expTable[MAX_LEVEL];  // ê²½í—˜ì¹˜ í…Œì´ë¸”
 };
 
 #endif

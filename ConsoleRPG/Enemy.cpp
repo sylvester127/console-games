@@ -2,7 +2,7 @@
 #include <iostream>
 
 Enemy::Enemy()
-    : name("½½¶óÀÓ"), stats(50, 5) {
+    : name("ìŠ¬ë¼ì„"), stats(50, 5) {
 }
 
 Enemy::Enemy(const std::string& name)
@@ -10,10 +10,10 @@ Enemy::Enemy(const std::string& name)
 }
 
 void Enemy::DisplayStatus() const {
-    std::cout << "\n[Àû Á¤º¸]" << std::endl;
-    std::cout << "ÀÌ¸§: " << name << std::endl;
+    std::cout << "\n[ì  ì •ë³´]" << std::endl;
+    std::cout << "ì´ë¦„: " << name << std::endl;
     std::cout << "HP: " << stats.hp << " / " << stats.maxHp << std::endl;
-    std::cout << "°ø°İ·Â: " << stats.attack << std::endl;
+    std::cout << "ê³µê²©ë ¥: " << stats.attack << std::endl;
 }
 
 void Enemy::TakeDamage(int amount) {

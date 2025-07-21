@@ -1,6 +1,6 @@
 #include "Game.h"
 #include <iostream>
-#include <limits> // cin ¹«ÇÑ·çÇÁ ¹æÁö¿ë
+#include <limits> // cin ë¬´í•œë£¨í”„ ë°©ì§€ìš©
 
 #include "GameView.h"
 #include "Utils.h"
@@ -13,7 +13,7 @@ Game::Game() {
 }
 
 Game::~Game() {
-    // ÇÊ¿äÇÑ ¸®¼Ò½º Á¤¸®
+    // í•„ìš”í•œ ë¦¬ì†ŒìŠ¤ ì •ë¦¬
 }
 
 void Game::Run() {
@@ -41,31 +41,31 @@ void Game::MainMenu() {
             isRunning = false;
             break;
         default:
-            GameView::ShowMessage("Àß¸øµÈ ¼±ÅÃÀÔ´Ï´Ù.");
+            GameView::ShowMessage("ì˜ëª»ëœ ì„ íƒì…ë‹ˆë‹¤.");
         }
     }
 }
 
 void Game::CreatePlayer() {
     string name;
-    cout << "\n[Ä³¸¯ÅÍ »ı¼º]" << endl;
-    cout << "ÀÌ¸§À» ÀÔ·ÂÇÏ¼¼¿ä: ";
+    cout << "\n[ìºë¦­í„° ìƒì„±]" << endl;
+    cout << "ì´ë¦„ì„ ì…ë ¥í•˜ì„¸ìš”: ";
     cin >> name;
 
     player = Character(name);
-    cout << "\nÄ³¸¯ÅÍ°¡ »ı¼ºµÇ¾ú½À´Ï´Ù!" << endl;
+    cout << "\nìºë¦­í„°ê°€ ìƒì„±ë˜ì—ˆìŠµë‹ˆë‹¤!" << endl;
 
-    // ÃÊ±â Æ÷¼Ç Áö±Ş
+    // ì´ˆê¸° í¬ì…˜ ì§€ê¸‰
     inventory.AddItem(new Potion());
     inventory.AddItem(new Potion());
 
-    std::cout << "ÇÃ·¹ÀÌ¾î »ı¼º ¿Ï·á! Æ÷¼Ç 2°³¸¦ Áö±Ş¹Ş¾Ò½À´Ï´Ù.\n";
+    std::cout << "í”Œë ˆì´ì–´ ìƒì„± ì™„ë£Œ! í¬ì…˜ 2ê°œë¥¼ ì§€ê¸‰ë°›ì•˜ìŠµë‹ˆë‹¤.\n";
 
     player.DisplayStatus();
 }
 
 void Game::StartBattle() {
-    Enemy enemy("°íºí¸°");
-    Battle battle(player, enemy, inventory);  // ÀÎº¥Åä¸®µµ Àü´Ş
+    Enemy enemy("ê³ ë¸”ë¦°");
+    Battle battle(player, enemy, inventory);  // ì¸ë²¤í† ë¦¬ë„ ì „ë‹¬
     battle.Start();
 }

@@ -5,7 +5,7 @@
 
 class Potion : public Item {
 public:
-    Potion();  // ±âº» È¸º¹ Æ÷¼Ç
+    Potion();  // ê¸°ë³¸ íšŒë³µ í¬ì…˜
 };
 
 #endif

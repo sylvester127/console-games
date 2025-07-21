@@ -6,7 +6,7 @@ const int Character::expTable[Character::MAX_LEVEL] = {
 };
 
 Character::Character()
-    : name("¸ðÇè°¡"), stats(100, 10) {
+    : name("ëª¨í—˜ê°€"), stats(100, 10) {
 }
 
 Character::Character(const std::string& name)
@@ -14,10 +14,10 @@ Character::Character(const std::string& name)
 }
 
 void Character::DisplayStatus() const {
-    std::cout << "\n[Ä³¸¯ÅÍ Á¤º¸]" << std::endl;
-    std::cout << "ÀÌ¸§: " << name << std::endl;
+    std::cout << "\n[ìºë¦­í„° ì •ë³´]" << std::endl;
+    std::cout << "ì´ë¦„: " << name << std::endl;
     std::cout << "HP: " << stats.hp << " / " << stats.maxHp << std::endl;
-    std::cout << "°ø°Ý·Â: " << stats.attack << std::endl;
+    std::cout << "ê³µê²©ë ¥: " << stats.attack << std::endl;
     std::cout << "EXP: " << stats.exp << " / " << stats.nextExp << "\n";
 }
 
@@ -39,22 +39,22 @@ void Character::LevelUp() {
     stats.exp -= stats.nextExp;
     stats.level++;
 
-    std::cout << "\n=== ·¹º§ ¾÷! ===\n";
-    std::cout << "Lv." << stats.level << " ÀÌ µÇ¾ú½À´Ï´Ù!\n";
+    std::cout << "\n=== ë ˆë²¨ ì—…! ===\n";
+    std::cout << "Lv." << stats.level << " ì´ ë˜ì—ˆìŠµë‹ˆë‹¤!\n";
 
-    // °æÇèÄ¡ Å×ÀÌºí Àû¿ë
+    // ê²½í—˜ì¹˜ í…Œì´ë¸” ì ìš©
     if (stats.level - 1 < MAX_LEVEL) {
         stats.nextExp = expTable[stats.level - 1];
     }
     else {
-        stats.nextExp += 200;  // 10·¹º§ ÃÊ°ú ½Ã ¼±Çü Áõ°¡
+        stats.nextExp += 200;  // 10ë ˆë²¨ ì´ˆê³¼ ì‹œ ì„ í˜• ì¦ê°€
     }
 
     stats.maxHp += 20;
     stats.attack += 5;
     stats.hp = stats.maxHp;
 
-    std::cout << "HP¿Í °ø°Ý·ÂÀÌ Áõ°¡Çß½À´Ï´Ù.\n";
+    std::cout << "HPì™€ ê³µê²©ë ¥ì´ ì¦ê°€í–ˆìŠµë‹ˆë‹¤.\n";
 }
 
 std::string Character::GetName() const {

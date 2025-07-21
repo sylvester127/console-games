@@ -3,16 +3,16 @@
 
 #include <string>
 
-#include "Stats.h"  // Ãß°¡
+#include "Stats.h"  // ì¶”ê°€
 
 class Enemy {
 public:
-    Enemy();                            // ±âº» »ı¼ºÀÚ
-    Enemy(const std::string& name);     // ÀÌ¸§ ÁöÁ¤ »ı¼ºÀÚ
+    Enemy();                            // ê¸°ë³¸ ìƒì„±ì
+    Enemy(const std::string& name);     // ì´ë¦„ ì§€ì • ìƒì„±ì
 
-    void DisplayStatus() const;         // »óÅÂ Ãâ·Â
-    void TakeDamage(int amount);        // ÇÇÇØ ÀÔ±â
-    bool IsAlive() const;               // »ıÁ¸ ¿©ºÎ
+    void DisplayStatus() const;         // ìƒíƒœ ì¶œë ¥
+    void TakeDamage(int amount);        // í”¼í•´ ì…ê¸°
+    bool IsAlive() const;               // ìƒì¡´ ì—¬ë¶€
 
     // Getter
     std::string GetName() const;

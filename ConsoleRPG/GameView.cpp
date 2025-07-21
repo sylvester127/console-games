@@ -3,16 +3,16 @@
 
 void GameView::ShowTitle() {
     std::cout << "==============================" << std::endl;
-    std::cout << "       ÄÜ¼Ö RPG °ÔÀÓ         " << std::endl;
+    std::cout << "       ì½˜ì†” RPG ê²Œìž„         " << std::endl;
     std::cout << "==============================" << std::endl;
 }
 
 void GameView::ShowMainMenu() {
-    std::cout << "\n[¸ÞÀÎ ¸Þ´º]" << std::endl;
-    std::cout << "1. »õ °ÔÀÓ ½ÃÀÛ" << std::endl;
-    std::cout << "2. ÀüÅõ ½Ã¹Ä·¹ÀÌ¼Ç" << std::endl;
-    std::cout << "3. Á¾·á" << std::endl;
-    std::cout << "¼±ÅÃ >> ";
+    std::cout << "\n[ë©”ì¸ ë©”ë‰´]" << std::endl;
+    std::cout << "1. ìƒˆ ê²Œìž„ ì‹œìž‘" << std::endl;
+    std::cout << "2. ì „íˆ¬ ì‹œë®¬ë ˆì´ì…˜" << std::endl;
+    std::cout << "3. ì¢…ë£Œ" << std::endl;
+    std::cout << "ì„ íƒ >> ";
 }
 
 void GameView::ShowMessage(const std::string& msg) {

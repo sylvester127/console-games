@@ -4,7 +4,7 @@
 
 #include <stdlib.h>
 
-//Ä«µå°ÔÀÓÀ» ¸¸µé¾î º¸ÀÚ..
+//ì¹´ë“œê²Œì„ì„ ë§Œë“¤ì–´ ë³´ì..
 
 
 
@@ -77,10 +77,10 @@ void winlose (struct gaming *abc, struct gaming *abc1)
 	int acecard2;
 
 char shaping[4][10] = {
-		{"¢À\0"},
-		{"¢¾\0"},
-		{"¡ß\0"},
-		{"¢¼\0"},
+		{"â™£\0"},
+		{"â™¥\0"},
+		{"â—†\0"},
+		{"â™ \0"},
 	};
 	char numbering[13][5] = {
 		
@@ -108,23 +108,23 @@ char shaping[4][10] = {
 	}
 	if( (*abc1).score > (*abc).score)
 	{
-		printf("==´ç½ÅÀÌ Á³½À´Ï´Ù ´ç½ÅÀº %d $¸¸Å­ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù ==\n" ,(*abc).bet);
+		printf("==ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤ ë‹¹ì‹ ì€ %d $ë§Œí¼ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ ==\n" ,(*abc).bet);
 		(*abc1).money += 2*(*abc).bet;
 		
 
 	}
 	if( (*abc).score > (*abc1).score)
 	{
-		printf("==´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù ´ç½ÅÀº %d $¸¸Å­ÀÇ µ·À» ¶¤½À´Ï´Ù ==\n" ,(*abc).bet);
+		printf("==ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤ ë‹¹ì‹ ì€ %d $ë§Œí¼ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ ==\n" ,(*abc).bet);
 		(*abc).money += 2 * (*abc).bet;
 		
 	}
-	//ÇÃ·¹ÀÌ¾î¿Í ÄÄÇ»ÅÍÀÇ Á·º¸°¡ °°À»¶§
+	//í”Œë ˆì´ì–´ì™€ ì»´í“¨í„°ì˜ ì¡±ë³´ê°€ ê°™ì„ë•Œ
 	if( (*abc).score == (*abc1).score)
 		{
 			acecard = cardcontrol[0];
 			acecard2 = cardcontrol2[0];
-			//ÄÄÇ»ÅÍ¿Í ÇÃ·¹ÀÌ¾î ¸ğµÎ ¾Æ¹«Á·º¸µµ ¾Æ´ÑÄ«µåÀÏ¶§;
+			//ì»´í“¨í„°ì™€ í”Œë ˆì´ì–´ ëª¨ë‘ ì•„ë¬´ì¡±ë³´ë„ ì•„ë‹Œì¹´ë“œì¼ë•Œ;
 			if((*abc).score == 1 && (*abc).score == 1)
 			{
 				for( i = 0; i< 5; i ++)
@@ -145,40 +145,40 @@ char shaping[4][10] = {
 				}
 				if (cardcontrol[acecardindex] > cardcontrol2[acecardindex2])
 				{
-					printf(" ´ç½ÅÀÇ °¡Àå ³ôÀº Ä«µåÀÇ ¼ıÀÚÀÎ %s °¡ ÄÄÇ»ÅÍÀÇ °¡Àå³ôÀº ¼ıÀÚÀÎ %s º¸´Ù ³ô½À´Ï´Ù !!\n", numbering[cardcontrol[acecardindex]], numbering[cardcontrol2[acecardindex2]]);
-					printf("µû¶ó¼­ ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù !!\n");
-					printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+					printf(" ë‹¹ì‹ ì˜ ê°€ì¥ ë†’ì€ ì¹´ë“œì˜ ìˆ«ìì¸ %s ê°€ ì»´í“¨í„°ì˜ ê°€ì¥ë†’ì€ ìˆ«ìì¸ %s ë³´ë‹¤ ë†’ìŠµë‹ˆë‹¤ !!\n", numbering[cardcontrol[acecardindex]], numbering[cardcontrol2[acecardindex2]]);
+					printf("ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤ !!\n");
+					printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					(*abc).money += 2* (*abc).bet;
 				}
 				if (cardcontrol[acecardindex] < cardcontrol2[acecardindex2])
 				{
-					printf(" ´ç½ÅÀÇ °¡Àå ³ôÀº Ä«µåÀÇ ¼ıÀÚÀÎ %s °¡ ÄÄÇ»ÅÍÀÇ °¡Àå³ôÀº ¼ıÀÚÀÎ %s º¸´Ù ³·½À´Ï´Ù !!\n", numbering[cardcontrol[acecardindex]], numbering[cardcontrol2[acecardindex2]]);
-					printf("µû¶ó¼­ ´ç½ÅÀÌ Á³½À´Ï´Ù !!\n");
-					printf("´ç½ÅÀº %d $ ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+					printf(" ë‹¹ì‹ ì˜ ê°€ì¥ ë†’ì€ ì¹´ë“œì˜ ìˆ«ìì¸ %s ê°€ ì»´í“¨í„°ì˜ ê°€ì¥ë†’ì€ ìˆ«ìì¸ %s ë³´ë‹¤ ë‚®ìŠµë‹ˆë‹¤ !!\n", numbering[cardcontrol[acecardindex]], numbering[cardcontrol2[acecardindex2]]);
+					printf("ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤ !!\n");
+					printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					(*abc1).money += 2* (*abc).bet;
 				}
 				if (cardcontrol[acecardindex] == cardcontrol2[acecardindex2])
 				{
-					printf("¼ıÀÚ°¡ °°À¸´Ï ¸ğ¾çÀ¸·Î ºñ±³ÇÕ´Ï´Ù !!\n");
+					printf("ìˆ«ìê°€ ê°™ìœ¼ë‹ˆ ëª¨ì–‘ìœ¼ë¡œ ë¹„êµí•©ë‹ˆë‹¤ !!\n");
 					if(cardtemp[acecardindex] > cardtemp2[acecardindex2])
 					{
-						printf(" ´ç½ÅÀÇ °¡Àå³ôÀº Ä«µåÀÎ %s ÀÇ ¹®¾ç %s ´Â ÄÄÇ»ÅÍÀÇ °¡Àå³ôÀº Ä«µåÀÎ %sÀÇ ¹®¾ç %sº¸´Ù ³ô½À´Ï´Ù" ,numbering[cardcontrol[acecardindex]], shaping[cardtemp[acecardindex]],numbering[cardcontrol2[acecardindex2]],shaping[cardtemp2[acecardindex2]]);
-						printf(" µû¶ó¼­ ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù !!\n");
-						printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+						printf(" ë‹¹ì‹ ì˜ ê°€ì¥ë†’ì€ ì¹´ë“œì¸ %s ì˜ ë¬¸ì–‘ %s ëŠ” ì»´í“¨í„°ì˜ ê°€ì¥ë†’ì€ ì¹´ë“œì¸ %sì˜ ë¬¸ì–‘ %së³´ë‹¤ ë†’ìŠµë‹ˆë‹¤" ,numbering[cardcontrol[acecardindex]], shaping[cardtemp[acecardindex]],numbering[cardcontrol2[acecardindex2]],shaping[cardtemp2[acecardindex2]]);
+						printf(" ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤ !!\n");
+						printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 						(*abc).money += 2* (*abc).bet;
 					}
 					if(cardtemp[acecardindex] < cardtemp2[acecardindex2])
 					{
-						printf(" ´ç½ÅÀÇ °¡Àå³ôÀº Ä«µåÀÎ %s ÀÇ ¹®¾ç %s ´Â ÄÄÇ»ÅÍÀÇ °¡Àå³ôÀº Ä«µåÀÎ %sÀÇ ¹®¾ç %sº¸´Ù ³·½À´Ï´Ù" ,numbering[cardcontrol[acecardindex]], shaping[cardtemp[acecardindex]],numbering[cardcontrol2[acecardindex2]],shaping[cardtemp2[acecardindex2]]);
-						printf(" µû¶ó¼­ ´ç½ÅÀÌ Á³½À´Ï´Ù !!\n");
-						printf("´ç½ÅÀº %d $ ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+						printf(" ë‹¹ì‹ ì˜ ê°€ì¥ë†’ì€ ì¹´ë“œì¸ %s ì˜ ë¬¸ì–‘ %s ëŠ” ì»´í“¨í„°ì˜ ê°€ì¥ë†’ì€ ì¹´ë“œì¸ %sì˜ ë¬¸ì–‘ %së³´ë‹¤ ë‚®ìŠµë‹ˆë‹¤" ,numbering[cardcontrol[acecardindex]], shaping[cardtemp[acecardindex]],numbering[cardcontrol2[acecardindex2]],shaping[cardtemp2[acecardindex2]]);
+						printf(" ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤ !!\n");
+						printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 						(*abc1).money += 2* (*abc).bet;
 					}
 				}
 			}
 
 
-		//±×Áß¿¡¼­µµ ÇÃ·¹ÀÌ¾î¿Í ÄÄÇ»ÅÍ ¸ğµÎ ¿øÆä¾îÀÏ¶§
+		//ê·¸ì¤‘ì—ì„œë„ í”Œë ˆì´ì–´ì™€ ì»´í“¨í„° ëª¨ë‘ ì›í˜ì–´ì¼ë•Œ
 		if((*abc).score == 2 && (*abc1).score ==2)
 		{
 			for(i = 0; i< 4; i++)
@@ -209,19 +209,19 @@ char shaping[4][10] = {
 
 				if(cardcontrol2[onepairindex2[0]] > cardcontrol[onepairindex[0]])
 				{
-					printf("==´ç½ÅÀÇ ÆĞ : %s One pair ÄÄÇ»ÅÍÀÇ ÆĞ : %s One Pair ´ç½ÅÀÌ Á³½À´Ï´Ù..==\n ", numbering[cardcontrol[onepairindex[0]]] ,numbering[cardcontrol2[onepairindex2[0]]]);
+					printf("==ë‹¹ì‹ ì˜ íŒ¨ : %s One pair ì»´í“¨í„°ì˜ íŒ¨ : %s One Pair ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤..==\n ", numbering[cardcontrol[onepairindex[0]]] ,numbering[cardcontrol2[onepairindex2[0]]]);
 						(*abc1).money += 2*(*abc).bet;
-						printf("==´ç½ÅÀº %d $ ¸¸Å­ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù ==\n",(*abc).bet);
+						printf("==ë‹¹ì‹ ì€ %d $ ë§Œí¼ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ ==\n",(*abc).bet);
 				}
 				if(cardcontrol2[onepairindex2[0]] < cardcontrol[onepairindex[0]])
 				{
-					printf("==´ç½ÅÀÇ ÆĞ : %s One pair ÄÄÇ»ÅÍÀÇ ÆĞ : %s One Pair ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù!==\n ", numbering[cardcontrol[onepairindex[0]]] ,numbering[cardcontrol2[onepairindex2[0]]]);
+					printf("==ë‹¹ì‹ ì˜ íŒ¨ : %s One pair ì»´í“¨í„°ì˜ íŒ¨ : %s One Pair ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤!==\n ", numbering[cardcontrol[onepairindex[0]]] ,numbering[cardcontrol2[onepairindex2[0]]]);
 						(*abc).money += 2*(*abc).bet;
-						printf("==´ç½ÅÀº %d $ ¸¸Å­ÀÇ µ·À» ¶¤½À´Ï´Ù ==\n",(*abc).bet);
+						printf("==ë‹¹ì‹ ì€ %d $ ë§Œí¼ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ ==\n",(*abc).bet);
 				}
 				if(cardcontrol2[onepairindex2[0]] == cardcontrol[onepairindex[0]])
 				{
-					printf("==¼ıÀÚ°¡ °°À¸´Ï ¸ğ¾çÀ¸·Î ºñ±³ÇÕ´Ï´Ù ==!!\n");
+					printf("==ìˆ«ìê°€ ê°™ìœ¼ë‹ˆ ëª¨ì–‘ìœ¼ë¡œ ë¹„êµí•©ë‹ˆë‹¤ ==!!\n");
 					
 					if(cardtemp[onepairindex[0]] > cardtemp[onepairindex[1]])
 					{
@@ -244,15 +244,15 @@ char shaping[4][10] = {
 				if(onepairhightemp2 > onepairhightemp)
 				{
 					
-					printf("ÄÄÇ»ÅÍÀÇ Onepair ³ôÀº¹®¾ç %s ´ç½ÅÀÇ ³ôÀº¹®¾ç %s ´ç½ÅÀÌ Á³½À´Ï´Ù..\n",shaping[onepairhightemp2], shaping[onepairhightemp]);
+					printf("ì»´í“¨í„°ì˜ Onepair ë†’ì€ë¬¸ì–‘ %s ë‹¹ì‹ ì˜ ë†’ì€ë¬¸ì–‘ %s ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤..\n",shaping[onepairhightemp2], shaping[onepairhightemp]);
 							(*abc1).money += 2*(*abc).bet;
-						printf("´ç½ÅÀº %d $ ¸¸Å­ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+						printf("ë‹¹ì‹ ì€ %d $ ë§Œí¼ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 				}
 				if(onepairhightemp2 < onepairhightemp)
 				{
-					printf("ÄÄÇ»ÅÍÀÇ Onepair³ôÀº¹®¾ç %s ´ç½ÅÀÇ ³ôÀº¹®¾ç %s ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù..\n",shaping[onepairhightemp2], shaping[onepairhightemp]);
+					printf("ì»´í“¨í„°ì˜ Onepairë†’ì€ë¬¸ì–‘ %s ë‹¹ì‹ ì˜ ë†’ì€ë¬¸ì–‘ %s ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤..\n",shaping[onepairhightemp2], shaping[onepairhightemp]);
 							(*abc).money += 2*(*abc).bet;
-						printf("´ç½ÅÀº %d $ ¸¸Å­ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+						printf("ë‹¹ì‹ ì€ %d $ ë§Œí¼ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 				}
 				}
 
@@ -320,32 +320,32 @@ char shaping[4][10] = {
 			}*/
 			if(cardcontrol[twopairindex[twopairhighindex]] > cardcontrol2[twopairindex2[twopairhighindex2]])
 			{
-				printf("´ç½ÅÀÇ ÆĞÀÎ twopairÁß ³ôÀº°ÍÀº %s ÄÄÇ»ÅÍ´Â %s ÀÌ¹Ç·Î ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù\n",numbering[cardcontrol[twopairindex[twopairhighindex]]],numbering[cardcontrol2[twopairindex2[twopairhighindex2]]]);
+				printf("ë‹¹ì‹ ì˜ íŒ¨ì¸ twopairì¤‘ ë†’ì€ê²ƒì€ %s ì»´í“¨í„°ëŠ” %s ì´ë¯€ë¡œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤\n",numbering[cardcontrol[twopairindex[twopairhighindex]]],numbering[cardcontrol2[twopairindex2[twopairhighindex2]]]);
 				(*abc).money += 2* (*abc).bet;
-				printf("´ç½ÅÀº %d $ ¸¦ ¶¤½À´Ï´Ù",(*abc).bet);
+				printf("ë‹¹ì‹ ì€ %d $ ë¥¼ ë•„ìŠµë‹ˆë‹¤",(*abc).bet);
 			}
 			if(cardcontrol[twopairindex[twopairhighindex]] < cardcontrol2[twopairindex2[twopairhighindex2]])
 			{
-				printf("´ç½ÅÀÇ ÆĞÀÎ twopairÁß ³ôÀº°ÍÀº %s ÄÄÇ»ÅÍ´Â %s ÀÌ¹Ç·Î ´ç½ÅÀÌ Á³½À´Ï´Ù\n",numbering[cardcontrol[twopairindex[twopairhighindex]]] , numbering[cardcontrol2[twopairindex2[twopairhighindex2]]]);
+				printf("ë‹¹ì‹ ì˜ íŒ¨ì¸ twopairì¤‘ ë†’ì€ê²ƒì€ %s ì»´í“¨í„°ëŠ” %s ì´ë¯€ë¡œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤\n",numbering[cardcontrol[twopairindex[twopairhighindex]]] , numbering[cardcontrol2[twopairindex2[twopairhighindex2]]]);
 				(*abc1).money += 2* (*abc).bet;
-				printf("´ç½ÅÀº %d $ ¸¦ ÀÒ¾ú½À´Ï´Ù\n",(*abc).bet);
+				printf("ë‹¹ì‹ ì€ %d $ ë¥¼ ìƒì—ˆìŠµë‹ˆë‹¤\n",(*abc).bet);
 			}
 			if(cardcontrol[twopairindex[twopairhighindex]] == cardcontrol2[twopairindex2[twopairhighindex2]])
 			{
-				printf("´ç½Å°ú ÄÄÇ»ÅÍÀÇ Two Pair Áß ³ôÀº ÆĞ°¡ °°À¸¹Ç·Î ³·ÀºÆĞ·Î ºñ±³ÇÕ´Ï´Ù \n");
+				printf("ë‹¹ì‹ ê³¼ ì»´í“¨í„°ì˜ Two Pair ì¤‘ ë†’ì€ íŒ¨ê°€ ê°™ìœ¼ë¯€ë¡œ ë‚®ì€íŒ¨ë¡œ ë¹„êµí•©ë‹ˆë‹¤ \n");
 				if(cardcontrol[twopairindex[twopairlowindex]] > cardcontrol2[twopairindex2[twopairlowindex2]])
-					{printf("´ç½ÅÀÇ ³·ÀºÆĞ´Â %s ÀÌ°í ÄÄÇ»ÅÍ´Â %s ÀÌ¹Ç·Î ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù\n",numbering[cardcontrol[twopairindex[twopairlowindex]]], numbering[cardcontrol[twopairindex[twopairlowindex]]]);
+					{printf("ë‹¹ì‹ ì˜ ë‚®ì€íŒ¨ëŠ” %s ì´ê³  ì»´í“¨í„°ëŠ” %s ì´ë¯€ë¡œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤\n",numbering[cardcontrol[twopairindex[twopairlowindex]]], numbering[cardcontrol[twopairindex[twopairlowindex]]]);
 				(*abc).money += 2* (*abc).bet;
-				printf("´ç½ÅÀº %d $ ¸¦ ¶¤½À´Ï´Ù",(*abc).bet);
+				printf("ë‹¹ì‹ ì€ %d $ ë¥¼ ë•„ìŠµë‹ˆë‹¤",(*abc).bet);
 				}
 				if(cardcontrol[twopairindex[twopairlowindex]] < cardcontrol2[twopairindex2[twopairlowindex2]])
-					{printf("´ç½ÅÀÇ ³·ÀºÆĞ´Â %s ÀÌ°í ÄÄÇ»ÅÍ´Â %s ÀÌ¹Ç·Î ´ç½ÅÀÌ Á³½À´Ï´Ù\n",numbering[cardcontrol[twopairindex[twopairlowindex]]], numbering[cardcontrol[twopairindex[twopairlowindex]]]);
+					{printf("ë‹¹ì‹ ì˜ ë‚®ì€íŒ¨ëŠ” %s ì´ê³  ì»´í“¨í„°ëŠ” %s ì´ë¯€ë¡œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤\n",numbering[cardcontrol[twopairindex[twopairlowindex]]], numbering[cardcontrol[twopairindex[twopairlowindex]]]);
 				(*abc1).money += 2* (*abc).bet;
-				printf("´ç½ÅÀº %d $ ¸¦ ÀÒ¾ú½À´Ï´Ù\n",(*abc).bet);
+				printf("ë‹¹ì‹ ì€ %d $ ë¥¼ ìƒì—ˆìŠµë‹ˆë‹¤\n",(*abc).bet);
 				}
 				if(cardcontrol[twopairindex[twopairlowindex]] == cardcontrol2[twopairindex2[twopairlowindex2]])
 				{
-					printf("³·ÀºÆĞÀÇ ¼ıÀÚ¸¶Àú °°À¸´Ï ¸ğ¾çÀ¸·Î ºñ±³ÇÕ´Ï´Ù\n");
+					printf("ë‚®ì€íŒ¨ì˜ ìˆ«ìë§ˆì € ê°™ìœ¼ë‹ˆ ëª¨ì–‘ìœ¼ë¡œ ë¹„êµí•©ë‹ˆë‹¤\n");
 						if(cardtemp[twopairindex[twopairhighindex]] < cardtemp[twopairindex[(twopairhighindex) +1]])	
 						{
 							twopairhighindex = (twopairhighindex) +1;
@@ -359,16 +359,16 @@ char shaping[4][10] = {
 								
 						if(cardtemp[twopairindex[twopairhighindex]] > cardtemp2[twopairindex2[twopairhighindex2]])
 						{
-							printf("´ç½ÅÀÇ Two Pair ÀÇ %s ÀÇ ³ôÀº ¹®¾ç %s ÄÄÇ»ÅÍÀÇ Two Pair ÀÇ %s ³ôÀº ¹®¾çÀº %sÀÔ´Ï´Ù\n",numbering[cardcontrol[twopairindex[twopairhighindex]]],shaping[cardtemp[twopairindex[twopairhighindex]]],numbering[cardcontrol2[twopairindex2[twopairhighindex2]]],shaping[cardtemp2[twopairindex2[twopairhighindex2]]]);
-							printf("µû¶ó¼­ ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù !!\n");
-						printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+							printf("ë‹¹ì‹ ì˜ Two Pair ì˜ %s ì˜ ë†’ì€ ë¬¸ì–‘ %s ì»´í“¨í„°ì˜ Two Pair ì˜ %s ë†’ì€ ë¬¸ì–‘ì€ %sì…ë‹ˆë‹¤\n",numbering[cardcontrol[twopairindex[twopairhighindex]]],shaping[cardtemp[twopairindex[twopairhighindex]]],numbering[cardcontrol2[twopairindex2[twopairhighindex2]]],shaping[cardtemp2[twopairindex2[twopairhighindex2]]]);
+							printf("ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤ !!\n");
+						printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 						(*abc).money += 2* (*abc).bet;
 						}
 						if(cardtemp[twopairhighindex] < cardtemp2[twopairhighindex2])
 						{
-							printf("´ç½ÅÀÇ Two Pair ÀÇ %s ÀÇ ³ôÀº ¹®¾ç %s ÄÄÇ»ÅÍÀÇ Two Pair ÀÇ %s ³ôÀº ¹®¾çÀº %sÀÔ´Ï´Ù\n",numbering[cardcontrol[twopairindex[twopairhighindex]]],shaping[cardtemp[twopairindex[twopairhighindex]]],numbering[cardcontrol2[twopairindex2[twopairhighindex2]]],shaping[cardtemp2[twopairindex2[twopairhighindex2]]]);
-							printf("µû¶ó¼­ ´ç½ÅÀÌ Á³½À´Ï´Ù !!\n");
-						printf("´ç½ÅÀº %d $ ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+							printf("ë‹¹ì‹ ì˜ Two Pair ì˜ %s ì˜ ë†’ì€ ë¬¸ì–‘ %s ì»´í“¨í„°ì˜ Two Pair ì˜ %s ë†’ì€ ë¬¸ì–‘ì€ %sì…ë‹ˆë‹¤\n",numbering[cardcontrol[twopairindex[twopairhighindex]]],shaping[cardtemp[twopairindex[twopairhighindex]]],numbering[cardcontrol2[twopairindex2[twopairhighindex2]]],shaping[cardtemp2[twopairindex2[twopairhighindex2]]]);
+							printf("ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤ !!\n");
+						printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 						(*abc1).money += 2* (*abc).bet;
 						}
 				}
@@ -404,14 +404,14 @@ char shaping[4][10] = {
 				}
 				if (triplecard2 < triplecard)
 				{
-					printf("´ç½ÅÀÇ %s Tripple ÀÌ°í ÄÄÇ»ÅÍ ´Â %s Tripple ÀÌ¹Ç·Î ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù !!\n",numbering[triplecard], numbering[triplecard2]);
-					printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+					printf("ë‹¹ì‹ ì˜ %s Tripple ì´ê³  ì»´í“¨í„° ëŠ” %s Tripple ì´ë¯€ë¡œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤ !!\n",numbering[triplecard], numbering[triplecard2]);
+					printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					(*abc).money += 2* (*abc).bet;
 				}
 				if (triplecard2 > triplecard)
 				{
-					printf("´ç½ÅÀÇ %s Tripple ÀÌ°í ÄÄÇ»ÅÍ ´Â %s Tripple ÀÌ¹Ç·Î ´ç½ÅÀÌ Á³½À´Ï´Ù !!\n",numbering[triplecard], numbering[triplecard2]);
-					printf("´ç½ÅÀº %d $ ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+					printf("ë‹¹ì‹ ì˜ %s Tripple ì´ê³  ì»´í“¨í„° ëŠ” %s Tripple ì´ë¯€ë¡œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤ !!\n",numbering[triplecard], numbering[triplecard2]);
+					printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					(*abc1).money += 2* (*abc).bet;
 				}
 			}
@@ -436,34 +436,34 @@ char shaping[4][10] = {
 				}
 				if(cardcontrol[straighthighcard] > cardcontrol2[straighthighcard2])
 				{
-					printf("´ç½ÅÀÇ Straight ÆĞ¿¡¼­ °¡Àå ³ôÀº¼ıÀÚ´Â %sÀÌ°í ÄÄÇ»ÅÍ´Â %sÀÔ´Ï´Ù\n",numbering[cardcontrol[straighthighcard]], numbering[cardcontrol2[straighthighcard2]]);
-					printf("µû¶ó¼­ ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù\n");
-					printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+					printf("ë‹¹ì‹ ì˜ Straight íŒ¨ì—ì„œ ê°€ì¥ ë†’ì€ìˆ«ìëŠ” %sì´ê³  ì»´í“¨í„°ëŠ” %sì…ë‹ˆë‹¤\n",numbering[cardcontrol[straighthighcard]], numbering[cardcontrol2[straighthighcard2]]);
+					printf("ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤\n");
+					printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					(*abc).money += 2* (*abc).bet;
 				}
 				if(cardcontrol[straighthighcard] <cardcontrol2[straighthighcard2])
 				{
-					printf("´ç½ÅÀÇ Straight ÆĞ¿¡¼­ °¡Àå ³ôÀº¼ıÀÚ´Â %sÀÌ°í ÄÄÇ»ÅÍ´Â %sÀÔ´Ï´Ù\n",numbering[cardcontrol[straighthighcard]], numbering[cardcontrol2[straighthighcard2]]);
-					printf("µû¶ó¼­ ´ç½ÅÀÌ Á³½À´Ï´Ù\n");
-					printf("´ç½ÅÀº %d $ ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+					printf("ë‹¹ì‹ ì˜ Straight íŒ¨ì—ì„œ ê°€ì¥ ë†’ì€ìˆ«ìëŠ” %sì´ê³  ì»´í“¨í„°ëŠ” %sì…ë‹ˆë‹¤\n",numbering[cardcontrol[straighthighcard]], numbering[cardcontrol2[straighthighcard2]]);
+					printf("ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤\n");
+					printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					(*abc1).money += 2* (*abc).bet;
 				}
 				if(cardcontrol[straighthighcard] == cardcontrol2[straighthighcard2])
 				{
-					printf("´ç½Å°ú ÄÄÇ»ÅÍÀÇ ¼ıÀÚ°¡ °°À¸¹Ç·Î ¸ğ¾çÀ¸·Î ºñ±³ÇÕ´Ï´Ù\n");
+					printf("ë‹¹ì‹ ê³¼ ì»´í“¨í„°ì˜ ìˆ«ìê°€ ê°™ìœ¼ë¯€ë¡œ ëª¨ì–‘ìœ¼ë¡œ ë¹„êµí•©ë‹ˆë‹¤\n");
 					
 				  if(cardtemp[straighthighcard] > cardtemp2[straighthighcard]) 
 				  {
-					  printf("´ç½ÅÀÇ ³ôÀº Ä«µå %sÀÇ ¹®¾çÀº %s ÀÔ´Ï´Ù ÄÄÇ»ÅÍ´Â %sÀÇ ¹®¾çÀÌ %s ÀÔ´Ï´Ù \n", numbering[cardcontrol[straighthighcard]], shaping[cardtemp[straighthighcard]],numbering[cardcontrol2[straighthighcard2]],shaping[cardtemp2[straighthighcard2]]); 
-					  printf("µû¶ó¼­ ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù !!\n");
-						printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+					  printf("ë‹¹ì‹ ì˜ ë†’ì€ ì¹´ë“œ %sì˜ ë¬¸ì–‘ì€ %s ì…ë‹ˆë‹¤ ì»´í“¨í„°ëŠ” %sì˜ ë¬¸ì–‘ì´ %s ì…ë‹ˆë‹¤ \n", numbering[cardcontrol[straighthighcard]], shaping[cardtemp[straighthighcard]],numbering[cardcontrol2[straighthighcard2]],shaping[cardtemp2[straighthighcard2]]); 
+					  printf("ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤ !!\n");
+						printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 						(*abc).money += 2* (*abc).bet;
 				  }
 				  if(cardtemp[straighthighcard] < cardtemp2[straighthighcard]) 
 				  {
-					    printf("´ç½ÅÀÇ ³ôÀº Ä«µå %sÀÇ ¹®¾çÀº %s ÀÔ´Ï´Ù ÄÄÇ»ÅÍ´Â %sÀÇ ¹®¾çÀÌ %s ÀÔ´Ï´Ù \n", numbering[cardcontrol[straighthighcard]], shaping[cardtemp[straighthighcard]],numbering[cardcontrol2[straighthighcard2]],shaping[cardtemp2[straighthighcard2]]); 
-					    printf("µû¶ó¼­ ´ç½ÅÀÌ Á³½À´Ï´Ù !!\n");
-						printf("´ç½ÅÀº %d $ ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+					    printf("ë‹¹ì‹ ì˜ ë†’ì€ ì¹´ë“œ %sì˜ ë¬¸ì–‘ì€ %s ì…ë‹ˆë‹¤ ì»´í“¨í„°ëŠ” %sì˜ ë¬¸ì–‘ì´ %s ì…ë‹ˆë‹¤ \n", numbering[cardcontrol[straighthighcard]], shaping[cardtemp[straighthighcard]],numbering[cardcontrol2[straighthighcard2]],shaping[cardtemp2[straighthighcard2]]); 
+					    printf("ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤ !!\n");
+						printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 						(*abc1).money += 2* (*abc).bet;
 				  }
 				}
@@ -486,14 +486,14 @@ char shaping[4][10] = {
 				}
 				if(cardtemp[straighthighcard] > cardtemp2[straighthighcard2])
 				{
-					printf("´ç½ÅÀÇ AÀÇ ÀÇ ¹®¾çÀº %sÀÌ°í ÄÄÇ»ÅÍ´Â %s ÀÔ´Ï´Ù µû¶ó¼­ ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù.\n",shaping[cardtemp[straighthighcard]], shaping[cardtemp2[straighthighcard2]]);
-					printf("´ç½ÅÀº %d $ ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+					printf("ë‹¹ì‹ ì˜ Aì˜ ì˜ ë¬¸ì–‘ì€ %sì´ê³  ì»´í“¨í„°ëŠ” %s ì…ë‹ˆë‹¤ ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤.\n",shaping[cardtemp[straighthighcard]], shaping[cardtemp2[straighthighcard2]]);
+					printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					(*abc).money += 2* (*abc).bet;
 				}
 				if(cardtemp[straighthighcard] < cardtemp2[straighthighcard2])
 				{
-					printf("´ç½ÅÀÇ AÀÇ ÀÇ ¹®¾çÀº %sÀÌ°í ÄÄÇ»ÅÍ´Â %s ÀÔ´Ï´Ù µû¶ó¼­ ´ç½ÅÀÌ Á³½À´Ï´Ù.\n",shaping[cardtemp[straighthighcard]], shaping[cardtemp2[straighthighcard2]]);
-					printf("´ç½ÅÀº %d $ ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+					printf("ë‹¹ì‹ ì˜ Aì˜ ì˜ ë¬¸ì–‘ì€ %sì´ê³  ì»´í“¨í„°ëŠ” %s ì…ë‹ˆë‹¤ ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤.\n",shaping[cardtemp[straighthighcard]], shaping[cardtemp2[straighthighcard2]]);
+					printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					(*abc1).money += 2* (*abc).bet;
 				}
 			}
@@ -516,16 +516,16 @@ char shaping[4][10] = {
 				}
 				if(cardtemp[straighthighcard] > cardtemp2[straighthighcard2])
 				{
-					printf("´ç½ÅÀÇ Mountain AÀÇ ¹®¾çÀº %s ÀÌ°í ÄÄÇ»ÅÍÀÇ Mountain AÀÇ ¹®¾çÀº %s ÀÔ´Ï´Ù \n" , shaping[cardtemp[straighthighcard]], shaping[cardtemp2[straighthighcard2]]);
-					printf("µû¶ó¼­ ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù\n");
-					printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+					printf("ë‹¹ì‹ ì˜ Mountain Aì˜ ë¬¸ì–‘ì€ %s ì´ê³  ì»´í“¨í„°ì˜ Mountain Aì˜ ë¬¸ì–‘ì€ %s ì…ë‹ˆë‹¤ \n" , shaping[cardtemp[straighthighcard]], shaping[cardtemp2[straighthighcard2]]);
+					printf("ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤\n");
+					printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					(*abc).money += 2* (*abc).bet;
 				}
 				if(cardtemp[straighthighcard] < cardtemp2[straighthighcard2])
 				{
-					printf("´ç½ÅÀÇ Mountain AÀÇ ¹®¾çÀº %s ÀÌ°í ÄÄÇ»ÅÍÀÇ Mountain AÀÇ ¹®¾çÀº %s ÀÔ´Ï´Ù \n" , shaping[cardtemp[straighthighcard]], shaping[cardtemp2[straighthighcard2]]);
-					printf("µû¶ó¼­ ´ç½ÅÀÌ Á³½À´Ï´Ù\n");
-					printf("´ç½ÅÀº %d $ ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+					printf("ë‹¹ì‹ ì˜ Mountain Aì˜ ë¬¸ì–‘ì€ %s ì´ê³  ì»´í“¨í„°ì˜ Mountain Aì˜ ë¬¸ì–‘ì€ %s ì…ë‹ˆë‹¤ \n" , shaping[cardtemp[straighthighcard]], shaping[cardtemp2[straighthighcard2]]);
+					printf("ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤\n");
+					printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					(*abc1).money += 2* (*abc).bet;
 				}
 			}
@@ -584,35 +584,35 @@ char shaping[4][10] = {
 				{
 				if(flusharray[n] > flusharray2[n])
 				{
-						printf("´ç½ÅÀÇ Flush ÀÇ %d¹øÂ°·Î Å« ¼ıÀÚÀÎ %s°¡ ÄÄÇ»ÅÍÀÇ %d¹øÂ°·Î Å« ¼ıÀÚÀÎ %sº¸´Ù Å®´Ï´Ù\n" ,n,numbering[flusharray[n]],n,numbering[flusharray2[n]]);
-					printf("´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù !!\n");
-					printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+						printf("ë‹¹ì‹ ì˜ Flush ì˜ %dë²ˆì§¸ë¡œ í° ìˆ«ìì¸ %sê°€ ì»´í“¨í„°ì˜ %dë²ˆì§¸ë¡œ í° ìˆ«ìì¸ %së³´ë‹¤ í½ë‹ˆë‹¤\n" ,n,numbering[flusharray[n]],n,numbering[flusharray2[n]]);
+					printf("ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤ !!\n");
+					printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					(*abc).money += 2* (*abc).bet;
 					break;
 				}
 				if(flusharray[n] < flusharray2[n])
 				{
-						printf("´ç½ÅÀÇ Flush ÀÇ %d¹øÂ°·Î Å« ¼ıÀÚÀÎ %s°¡ ÄÄÇ»ÅÍÀÇ %d¹øÂ°·Î Å« ¼ıÀÚÀÎ %sº¸´Ù Å®´Ï´Ù\n" ,n,numbering[flusharray[n]],n,numbering[flusharray2[n]]);
-					printf("´ç½ÅÀÌ Á³½À´Ï´Ù !!\n");
-					printf("´ç½ÅÀº %d $ ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+						printf("ë‹¹ì‹ ì˜ Flush ì˜ %dë²ˆì§¸ë¡œ í° ìˆ«ìì¸ %sê°€ ì»´í“¨í„°ì˜ %dë²ˆì§¸ë¡œ í° ìˆ«ìì¸ %së³´ë‹¤ í½ë‹ˆë‹¤\n" ,n,numbering[flusharray[n]],n,numbering[flusharray2[n]]);
+					printf("ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤ !!\n");
+					printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					(*abc1).money += 2* (*abc).bet;
 					break;
 				}
 				if(n == 4 && flusharray[n] == flusharray2[n])
 				{
-					printf("°¡ÁøÄ«µåÀÇ ¼ıÀÚ°¡ ¾Æ¿¹°°À¸´Ï ¸ğ¾çÀ¸·Î ºñ±³ÇÕ´Ï´Ù !\n");
+					printf("ê°€ì§„ì¹´ë“œì˜ ìˆ«ìê°€ ì•„ì˜ˆê°™ìœ¼ë‹ˆ ëª¨ì–‘ìœ¼ë¡œ ë¹„êµí•©ë‹ˆë‹¤ !\n");
 					if(cardtemp[flushhighindex] > cardtemp2[flushhighindex2])
 					{
-						printf("´ç½ÅÀÇ ¹®¾ç %s  ÄÄÇ»ÅÍÀÇ ¹®¾ç %s º¸´Ù ³ô½À´Ï´Ù \n", shaping[cardtemp[flushhighindex]] ,shaping[cardtemp2[flushhighindex2]]);
-						printf("µû¶ó¼­ ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù !!\n");
-						printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+						printf("ë‹¹ì‹ ì˜ ë¬¸ì–‘ %s  ì»´í“¨í„°ì˜ ë¬¸ì–‘ %s ë³´ë‹¤ ë†’ìŠµë‹ˆë‹¤ \n", shaping[cardtemp[flushhighindex]] ,shaping[cardtemp2[flushhighindex2]]);
+						printf("ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤ !!\n");
+						printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 						(*abc).money += 2* (*abc).bet;
 					}
 					if(cardtemp[flushhighindex] < cardtemp2[flushhighindex2])
 					{
-						printf("´ç½ÅÀÇ °¡Àå %s ÄÄÇ»ÅÍÀÇ ¹®¾ç %s º¸´Ù ³·½À´Ï´Ù \n", shaping[cardtemp[flushhighindex]] ,shaping[cardtemp2[flushhighindex2]]);
-						printf("µû¶ó¼­ ´ç½ÅÀÌ Á³½À´Ï´Ù !!\n");
-						printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+						printf("ë‹¹ì‹ ì˜ ê°€ì¥ %s ì»´í“¨í„°ì˜ ë¬¸ì–‘ %s ë³´ë‹¤ ë‚®ìŠµë‹ˆë‹¤ \n", shaping[cardtemp[flushhighindex]] ,shaping[cardtemp2[flushhighindex2]]);
+						printf("ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤ !!\n");
+						printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 						(*abc1).money += 2* (*abc).bet;
 					}
 
@@ -650,14 +650,14 @@ char shaping[4][10] = {
 				}
 				if(triplecard > triplecard2)
 				{
-					printf("´ç½ÅÀÇ Full House Áß Triple ÀÇ ¼ıÀÚ´Â %s ÀÌ°í ÄÄÇ»ÅÍ´Â %sÀÌ¹Ç·Î ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù!!\n",numbering[triplecard],numbering[triplecard2]);
-					printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+					printf("ë‹¹ì‹ ì˜ Full House ì¤‘ Triple ì˜ ìˆ«ìëŠ” %s ì´ê³  ì»´í“¨í„°ëŠ” %sì´ë¯€ë¡œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤!!\n",numbering[triplecard],numbering[triplecard2]);
+					printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					(*abc1).money += 2* (*abc).bet;
 				}
 				if(triplecard < triplecard2)
 				{
-					printf("´ç½ÅÀÇ Full House Áß Triple ÀÇ ¼ıÀÚ´Â %s ÀÌ°í ÄÄÇ»ÅÍ´Â %sÀÌ¹Ç·Î ´ç½ÅÀÌ Á³½À´Ï´Ù!!\n",numbering[triplecard],numbering[triplecard2]);
-					printf("´ç½ÅÀº %d $ ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+					printf("ë‹¹ì‹ ì˜ Full House ì¤‘ Triple ì˜ ìˆ«ìëŠ” %s ì´ê³  ì»´í“¨í„°ëŠ” %sì´ë¯€ë¡œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤!!\n",numbering[triplecard],numbering[triplecard2]);
+					printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					(*abc1).money += 2* (*abc).bet;
 				}
 			}
@@ -697,16 +697,16 @@ char shaping[4][10] = {
 				 }
 				 if(triplecard > triplecard2)
 				 {
-					 printf("´ç½ÅÀÇ Fourcard ¼ıÀÚ %s °¡ ÄÄÇ»ÅÍÀÇ Fourcard ¼ıÀÚ %s º¸´Ù ³ô½À´Ï´Ù\n",numbering[triplecard],numbering[triplecard2]);
-					 printf("µû¶ó¼­ ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù !!\n");
-					 printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+					 printf("ë‹¹ì‹ ì˜ Fourcard ìˆ«ì %s ê°€ ì»´í“¨í„°ì˜ Fourcard ìˆ«ì %s ë³´ë‹¤ ë†’ìŠµë‹ˆë‹¤\n",numbering[triplecard],numbering[triplecard2]);
+					 printf("ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤ !!\n");
+					 printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					 (*abc).money += 2* (*abc).bet;
 				 }
 				 if(triplecard < triplecard2)
 				 {
-					 printf("´ç½ÅÀÇ Fourcard ¼ıÀÚ %s °¡ ÄÄÇ»ÅÍÀÇ Fourcard ¼ıÀÚ %s º¸´Ù ³·½À´Ï´Ù\n",numbering[triplecard],numbering[triplecard2]);
-					 printf("µû¶ó¼­ ´ç½ÅÀÌ Á³½À´Ï´Ù !!\n");
-					 printf("´ç½ÅÀº %d $ ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+					 printf("ë‹¹ì‹ ì˜ Fourcard ìˆ«ì %s ê°€ ì»´í“¨í„°ì˜ Fourcard ìˆ«ì %s ë³´ë‹¤ ë‚®ìŠµë‹ˆë‹¤\n",numbering[triplecard],numbering[triplecard2]);
+					 printf("ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤ !!\n");
+					 printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					 (*abc1).money += 2* (*abc).bet;
 				 }
 				}
@@ -730,33 +730,33 @@ char shaping[4][10] = {
 					}
 					if(straighthighcard > straighthighcard2)
 					{
-						printf(" ´ç½ÅÀÇ Straight Flush ÀÇ °¡Àå ³ôÀº ¼ıÀÚ´Â %sÀÌ°í ÄÄÇ»ÅÍ´Â %s ÀÔ´Ï´Ù !! \n",numbering[straighthighcard],numbering[straighthighcard2]);
-						printf(" µû¶ó¼­ ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù !!\n");
-						printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+						printf(" ë‹¹ì‹ ì˜ Straight Flush ì˜ ê°€ì¥ ë†’ì€ ìˆ«ìëŠ” %sì´ê³  ì»´í“¨í„°ëŠ” %s ì…ë‹ˆë‹¤ !! \n",numbering[straighthighcard],numbering[straighthighcard2]);
+						printf(" ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤ !!\n");
+						printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					    (*abc).money += 2* (*abc).bet;
 					}
 					if(straighthighcard < straighthighcard2)
 					{
-						printf(" ´ç½ÅÀÇ Straight Flush ÀÇ °¡Àå ³ôÀº ¼ıÀÚ´Â %sÀÌ°í ÄÄÇ»ÅÍ´Â %s ÀÔ´Ï´Ù !! \n",numbering[straighthighcard],numbering[straighthighcard2]);
-						printf(" µû¶ó¼­ ´ç½ÅÀÌ Á³½À´Ï´Ù !!\n");
-						printf("´ç½ÅÀº %d $ ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+						printf(" ë‹¹ì‹ ì˜ Straight Flush ì˜ ê°€ì¥ ë†’ì€ ìˆ«ìëŠ” %sì´ê³  ì»´í“¨í„°ëŠ” %s ì…ë‹ˆë‹¤ !! \n",numbering[straighthighcard],numbering[straighthighcard2]);
+						printf(" ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤ !!\n");
+						printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 					    (*abc1).money += 2* (*abc).bet;
 					}
 					if(straighthighcard == straighthighcard2)
 					{
-						printf("¼ıÀÚ°¡ ¸ğµÎ °°À¸¹Ç·Î ¸ğ¾çÀ¸·Î ºñ±³ÇÕ´Ï´Ù\n");
+						printf("ìˆ«ìê°€ ëª¨ë‘ ê°™ìœ¼ë¯€ë¡œ ëª¨ì–‘ìœ¼ë¡œ ë¹„êµí•©ë‹ˆë‹¤\n");
 						if(cardtemp[0] > cardtemp2[0])
 						{
-							printf("´ç½Å°ú ÄÄÇ»ÅÍÀÇ ¼ıÀÚ°¡ ¸ğµÎ °°°í ´ç½ÅÀº %s Straightflush ÀÌ°í ÄÄÇ»ÅÍ´Â %s Straightflush ",shaping[cardtemp[0]], shaping[cardtemp2[0]]);
-							printf(" µû¶ó¼­ ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù !!\n");
-							printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+							printf("ë‹¹ì‹ ê³¼ ì»´í“¨í„°ì˜ ìˆ«ìê°€ ëª¨ë‘ ê°™ê³  ë‹¹ì‹ ì€ %s Straightflush ì´ê³  ì»´í“¨í„°ëŠ” %s Straightflush ",shaping[cardtemp[0]], shaping[cardtemp2[0]]);
+							printf(" ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤ !!\n");
+							printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 							(*abc).money += 2* (*abc).bet;
 						}
 							if(cardtemp[0] < cardtemp2[0])
 						{
-							printf("´ç½Å°ú ÄÄÇ»ÅÍÀÇ ¼ıÀÚ°¡ ¸ğµÎ °°°í ´ç½ÅÀº %s Straightflush ÀÌ°í ÄÄÇ»ÅÍ´Â %s Straightflush ",shaping[cardtemp[0]], shaping[cardtemp2[0]]);
-							printf(" µû¶ó¼­ ´ç½ÅÀÌ Á³½À´Ï´Ù !!\n");
-							printf("´ç½ÅÀº %d $ ÀÇ µ·À» ÀÒ¾ú½À´Ï´Ù \n",(*abc).bet);
+							printf("ë‹¹ì‹ ê³¼ ì»´í“¨í„°ì˜ ìˆ«ìê°€ ëª¨ë‘ ê°™ê³  ë‹¹ì‹ ì€ %s Straightflush ì´ê³  ì»´í“¨í„°ëŠ” %s Straightflush ",shaping[cardtemp[0]], shaping[cardtemp2[0]]);
+							printf(" ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤ !!\n");
+							printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ìƒì—ˆìŠµë‹ˆë‹¤ \n",(*abc).bet);
 							(*abc1).money += 2* (*abc).bet;
 						}
 					}
@@ -765,16 +765,16 @@ char shaping[4][10] = {
 				{
 					if(cardtemp[0] > cardtemp2[0])
 					{
-						printf("´ç½ÅÀº %s Back Straight Flush ÀÌ°í ÄÄÇ»ÅÍ´Â %s Back Straight Flush\n", shaping[cardtemp[0]], shaping[cardtemp2[0]]);
-						printf(" µû¶ó¼­ ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù !!\n");
-						printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+						printf("ë‹¹ì‹ ì€ %s Back Straight Flush ì´ê³  ì»´í“¨í„°ëŠ” %s Back Straight Flush\n", shaping[cardtemp[0]], shaping[cardtemp2[0]]);
+						printf(" ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤ !!\n");
+						printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 						(*abc).money += 2* (*abc).bet;
 					}
 					if(cardtemp[0] < cardtemp2[0])
 					{
-						printf("´ç½ÅÀº %s Back Straight Flush ÀÌ°í ÄÄÇ»ÅÍ´Â %s Back Straight Flush\n", shaping[cardtemp[0]], shaping[cardtemp2[0]]);
-						printf(" µû¶ó¼­ ´ç½ÅÀÌ Á³½À´Ï´Ù !!\n");
-						printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+						printf("ë‹¹ì‹ ì€ %s Back Straight Flush ì´ê³  ì»´í“¨í„°ëŠ” %s Back Straight Flush\n", shaping[cardtemp[0]], shaping[cardtemp2[0]]);
+						printf(" ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤ !!\n");
+						printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 						(*abc1).money += 2* (*abc).bet;
 					}
 				}
@@ -782,16 +782,16 @@ char shaping[4][10] = {
 				{
 					if(cardtemp[0] > cardtemp2[0])
 					{
-						printf("´ç½ÅÀº %s Royal Straight Flush ÀÌ°í ÄÄÇ»ÅÍ´Â %s Back Straight Flush\n", shaping[cardtemp[0]], shaping[cardtemp2[0]]);
-						printf(" µû¶ó¼­ ´ç½ÅÀÌ ÀÌ°å½À´Ï´Ù !!\n");
-						printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+						printf("ë‹¹ì‹ ì€ %s Royal Straight Flush ì´ê³  ì»´í“¨í„°ëŠ” %s Back Straight Flush\n", shaping[cardtemp[0]], shaping[cardtemp2[0]]);
+						printf(" ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì´ê²¼ìŠµë‹ˆë‹¤ !!\n");
+						printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 						(*abc).money += 2* (*abc).bet;
 					}
 					if(cardtemp[0] < cardtemp2[0])
 					{
-						printf("´ç½ÅÀº %s Royal Straight Flush ÀÌ°í ÄÄÇ»ÅÍ´Â %s Back Straight Flush\n", shaping[cardtemp[0]], shaping[cardtemp2[0]]);
-						printf(" µû¶ó¼­ ´ç½ÅÀÌ Á³½À´Ï´Ù !!\n");
-						printf("´ç½ÅÀº %d $ ÀÇ µ·À» ¶¤½À´Ï´Ù \n",(*abc).bet);
+						printf("ë‹¹ì‹ ì€ %s Royal Straight Flush ì´ê³  ì»´í“¨í„°ëŠ” %s Back Straight Flush\n", shaping[cardtemp[0]], shaping[cardtemp2[0]]);
+						printf(" ë”°ë¼ì„œ ë‹¹ì‹ ì´ ì¡ŒìŠµë‹ˆë‹¤ !!\n");
+						printf("ë‹¹ì‹ ì€ %d $ ì˜ ëˆì„ ë•„ìŠµë‹ˆë‹¤ \n",(*abc).bet);
 						(*abc1).money += 2* (*abc).bet;
 					}
 				}
@@ -828,7 +828,7 @@ for(i = 0 ; i <10; i ++)
 	cardarray[i] = (rand() %52);
 }
 
-//Ä«µå¿¡ °ªÀ» ³Ö´Â´Ù.
+//ì¹´ë“œì— ê°’ì„ ë„£ëŠ”ë‹¤.
 
 for(i = 0 ; i < 10; i++)
 {
@@ -860,15 +860,15 @@ if(i>4)
 }
 }
 
-//Ä«µå¸¦ ÇÃ·¹ÀÌ¾î¿¡°Ô ÁÖ¾ú´Ù.
+//ì¹´ë“œë¥¼ í”Œë ˆì´ì–´ì—ê²Œ ì£¼ì—ˆë‹¤.
 
-printf("======Ä«µå¼ÅÇÃÀÌ ¿Ï·áµÇ¾ú½À´Ï´Ù=======\n");
+printf("======ì¹´ë“œì…”í”Œì´ ì™„ë£Œë˜ì—ˆìŠµë‹ˆë‹¤=======\n");
 /*
 for(i = 0; i< 5 ; i++)
 
 {
 
-printf("ÇÃ·¹ÀÌ¾îÀÇ Ä«µå%d  %d\n",(*abc).cardnum[i]/13,(*abc).cardnum[i]%13);
+printf("í”Œë ˆì´ì–´ì˜ ì¹´ë“œ%d  %d\n",(*abc).cardnum[i]/13,(*abc).cardnum[i]%13);
 
 }
 
@@ -876,7 +876,7 @@ for(i = 0; i< 5 ; i++)
 
 {
 
-printf("ÄÄÇ»ÅÍÀÇ Ä«µå%d    %d\n",(*abc1).cardnum[i]/13,(*abc1).cardnum[i]%13);
+printf("ì»´í“¨í„°ì˜ ì¹´ë“œ%d    %d\n",(*abc1).cardnum[i]/13,(*abc1).cardnum[i]%13);
 
 }
 */
@@ -932,10 +932,10 @@ void cardshowing (struct gaming *abc , struct gaming *abc1)
 	int i;
 	
 	char shaping[4][10] = {
-		{"¢À\0"},
-		{"¢¾\0"},
-		{"¡ß\0"},
-		{"¢¼\0"},
+		{"â™£\0"},
+		{"â™¥\0"},
+		{"â—†\0"},
+		{"â™ \0"},
 	};
 	char numbering[13][5] = {
 		
@@ -963,93 +963,93 @@ void cardshowing (struct gaming *abc , struct gaming *abc1)
 	yes = 'n';
 	(*abc).bet = 1000;
 	(*abc).userbet = 0;
-	printf("==´ç½ÅÀÇ µ· : %d==\n", (*abc).money);
-	printf("==ÄÄÇ»ÅÍÀÇ µ· : %d==\n", (*abc1).money);
-	printf("==¹èÆÃÇÒ ¾×¼ö¸¦ ¼³Á¤ÇÏ¼¼¿ä!!!==\n");
+	printf("==ë‹¹ì‹ ì˜ ëˆ : %d==\n", (*abc).money);
+	printf("==ì»´í“¨í„°ì˜ ëˆ : %d==\n", (*abc1).money);
+	printf("==ë°°íŒ…í•  ì•¡ìˆ˜ë¥¼ ì„¤ì •í•˜ì„¸ìš”!!!==\n");
 	scanf("%d",&(*abc).bet,1);
 	while((*abc).money - (*abc).bet < 0)
 	{
-		printf("´ç½ÅÀº µ·ÀÌ ¸ğÀÚ¶ø´Ï´Ù ´Ù½Ã ÀÔ·ÂÇÏ¼¼¿ä!!\n");
+		printf("ë‹¹ì‹ ì€ ëˆì´ ëª¨ìëë‹ˆë‹¤ ë‹¤ì‹œ ì…ë ¥í•˜ì„¸ìš”!!\n");
 		scanf("%d",&(*abc).bet);
 	}
 	while((*abc).money -(*abc).bet ==0)
 	{
-		printf("µ·À» ´Ù°É¾î¹ö¸®¸é Ä«µå¸¦´õ¹Ş°í ¹èÆÃÇÒ¼ö°¡ ¾ø½À´Ï´Ù !! ´Ù½ÃÀÔ·ÂÇÏ¼¼¿ä!! \n");
+		printf("ëˆì„ ë‹¤ê±¸ì–´ë²„ë¦¬ë©´ ì¹´ë“œë¥¼ë”ë°›ê³  ë°°íŒ…í• ìˆ˜ê°€ ì—†ìŠµë‹ˆë‹¤ !! ë‹¤ì‹œì…ë ¥í•˜ì„¸ìš”!! \n");
 		scanf("%d",&(*abc).bet,1);
 	}
 
 (*abc).money = (*abc).money - (*abc).bet;
 (*abc1).money = (*abc1).money - (*abc).bet;
 
-printf("ÄÄÇ»ÅÍÀÇ Ä«µå ÄÄÇ»ÅÍ°¡ °¡Áö°íÀÖ´Â µ· : %d $                     \n",(*abc1).money);
-printf("¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à\n");
-printf("¡á                                                              ¡á\n",(*abc1).money);
-printf("¡à¦®¦¬¦¬¦¬¦¬¦¯¦®¦¬¦¬¦¬¦¬¦¯                                      ¡à\n");
-printf("¡á¦­%s      ¦­¦­%s      ¦­                                      ¡á\n",shaping[temp2[0]],shaping[temp2[1]]);
-printf("¡à¦­%s      ¦­¦­%s      ¦­                                      ¡à\n",numbering[control2[0]],numbering[control2[1]]);
-printf("¡á¦­        ¦­¦­        ¦­                                      ¡á\n");
-printf("¡à¦­        ¦­¦­        ¦­                                      ¡à\n");
-printf("¡á¦­      %s¦­¦­     %s ¦­                                      ¡á\n",shaping[temp2[0]],shaping[temp2[1]]);
-printf("¡à¦±¦¬¦¬¦¬¦¬¦°¦±¦¬¦¬¦¬¦¬¦°                                      ¡à\n");
-printf("¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à\n");
-printf("´ç½ÅÀÇ Ä«µå ´ç½ÅÀÌ °¡Áö°íÀÖ´Â µ· : %d $ ÇöÀç ¹èÆÃÇÑ±İ¾× : %d\n",(*abc).money,(*abc).bet);
-printf("¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à\n");
-printf("¡á                                                              ¡á\n",(*abc).money);
-printf("¡à¦®¦¬¦¬¦¬¦¬¦¯¦®¦¬¦¬¦¬¦¬¦¯                                      ¡à\n");
-printf("¡á¦­%s      ¦­¦­%s      ¦­                                      ¡á\n",shaping[temp[0]],shaping[temp[1]]);
-printf("¡à¦­  %s    ¦­¦­  %s    ¦­                                      ¡à\n",numbering[control[0]],numbering[control[1]]);
-printf("¡á¦­        ¦­¦­        ¦­                                      ¡á\n");
-printf("¡à¦­        ¦­¦­        ¦­                                      ¡à\n");
-printf("¡á¦­      %s¦­¦­     %s ¦­                                      ¡á\n",shaping[temp[0]],shaping[temp[1]]);
-printf("¡à¦±¦¬¦¬¦¬¦¬¦°¦±¦¬¦¬¦¬¦¬¦°                                      ¡à\n");
-printf("¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à\n");
+printf("ì»´í“¨í„°ì˜ ì¹´ë“œ ì»´í“¨í„°ê°€ ê°€ì§€ê³ ìˆëŠ” ëˆ : %d $                     \n",(*abc1).money);
+printf("â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡\n");
+printf("â–                                                               â– \n",(*abc1).money);
+printf("â–¡â”â”â”â”â”â”“â”â”â”â”â”â”“                                      â–¡\n");
+printf("â– â”ƒ%s      â”ƒâ”ƒ%s      â”ƒ                                      â– \n",shaping[temp2[0]],shaping[temp2[1]]);
+printf("â–¡â”ƒ%s      â”ƒâ”ƒ%s      â”ƒ                                      â–¡\n",numbering[control2[0]],numbering[control2[1]]);
+printf("â– â”ƒ        â”ƒâ”ƒ        â”ƒ                                      â– \n");
+printf("â–¡â”ƒ        â”ƒâ”ƒ        â”ƒ                                      â–¡\n");
+printf("â– â”ƒ      %sâ”ƒâ”ƒ     %s â”ƒ                                      â– \n",shaping[temp2[0]],shaping[temp2[1]]);
+printf("â–¡â”—â”â”â”â”â”›â”—â”â”â”â”â”›                                      â–¡\n");
+printf("â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡\n");
+printf("ë‹¹ì‹ ì˜ ì¹´ë“œ ë‹¹ì‹ ì´ ê°€ì§€ê³ ìˆëŠ” ëˆ : %d $ í˜„ì¬ ë°°íŒ…í•œê¸ˆì•¡ : %d\n",(*abc).money,(*abc).bet);
+printf("â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡\n");
+printf("â–                                                               â– \n",(*abc).money);
+printf("â–¡â”â”â”â”â”â”“â”â”â”â”â”â”“                                      â–¡\n");
+printf("â– â”ƒ%s      â”ƒâ”ƒ%s      â”ƒ                                      â– \n",shaping[temp[0]],shaping[temp[1]]);
+printf("â–¡â”ƒ  %s    â”ƒâ”ƒ  %s    â”ƒ                                      â–¡\n",numbering[control[0]],numbering[control[1]]);
+printf("â– â”ƒ        â”ƒâ”ƒ        â”ƒ                                      â– \n");
+printf("â–¡â”ƒ        â”ƒâ”ƒ        â”ƒ                                      â–¡\n");
+printf("â– â”ƒ      %sâ”ƒâ”ƒ     %s â”ƒ                                      â– \n",shaping[temp[0]],shaping[temp[1]]);
+printf("â–¡â”—â”â”â”â”â”›â”—â”â”â”â”â”›                                      â–¡\n");
+printf("â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡\n");
 
 scanf("%c",&(*abc).secondgameyes);
-printf("==°è¼Ó ¹èÆÃÇÏ½Ã°Ú½À´Ï±î??==\n");
-printf("==ÇÏ½Ã·Á¸é y¸¦ ÀÔ·ÂÇÏ¼¼¿ä!!==\n");
+printf("==ê³„ì† ë°°íŒ…í•˜ì‹œê² ìŠµë‹ˆê¹Œ??==\n");
+printf("==í•˜ì‹œë ¤ë©´ yë¥¼ ì…ë ¥í•˜ì„¸ìš”!!==\n");
 scanf("%c",&(*abc).secondgameyes);
 
 if((*abc).secondgameyes == 'y' || (*abc).secondgameyes == 'Y')
 {
-	printf("==¾ó¸¶¸¦ °Å½Ã°Ú½À´Ï±î?? ´ç½ÅÀÇ µ· : %d==\n",(*abc).money);
+	printf("==ì–¼ë§ˆë¥¼ ê±°ì‹œê² ìŠµë‹ˆê¹Œ?? ë‹¹ì‹ ì˜ ëˆ : %d==\n",(*abc).money);
 scanf_s("%d",&(*abc).userbet,1);
 while((*abc).money - (*abc).userbet <0)
 {
-	printf(" °¡Áøµ·ÀÌ ¸ğÀÚ¶ø´Ï´Ù ´Ù½Ã ÀÔ·ÂÇÏ¼¼¿ä!! ´ç½ÅÀÇ µ· : %d\n,",(*abc).money);
+	printf(" ê°€ì§„ëˆì´ ëª¨ìëë‹ˆë‹¤ ë‹¤ì‹œ ì…ë ¥í•˜ì„¸ìš”!! ë‹¹ì‹ ì˜ ëˆ : %d\n,",(*abc).money);
 	scanf("%d",&(*abc).userbet,1);
 }
 (*abc).money = (*abc).money - (*abc).userbet;
 (*abc1).money = (*abc1).money - (*abc).userbet;
 	(*abc).bet = (*abc).userbet + (*abc).bet;
-	printf("==Ä«µå¸¦ ¼¼Àå´õ ¿ÀÇÂ ÇÕ´Ï´Ù==\n");
+	printf("==ì¹´ë“œë¥¼ ì„¸ì¥ë” ì˜¤í”ˆ í•©ë‹ˆë‹¤==\n");
 
-printf("ÄÄÇ»ÅÍÀÇ Ä«µå ÄÄÇ»ÅÍ°¡ °¡Áö°íÀÖ´Â µ· : %d $                     \n",(*abc1).money);
-printf("¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á\n");
-printf("¡à¦®¦¬¦¬¦¬¦¬¦¯¦®¦¬¦¬¦¬¦¬¦¯¦®¦¬¦¬¦¬¦¬¦¯¦®¦¬¦¬¦¬¦¬¦¯¦®¦¬¦¬¦¬¦¬¦¯¡á\n");
-printf("¡á¦­%s      ¦­¦­%s      ¦­¦­%s      ¦­¦­%s      ¦­¦­%s      ¦­¡à\n",shaping[temp2[0]],shaping[temp2[1]],shaping[temp2[2]],shaping[temp2[3]],shaping[temp2[4]]);
-printf("¡à¦­  %s    ¦­¦­  %s    ¦­¦­  %s    ¦­¦­  %s    ¦­¦­  %s    ¦­¡á\n",numbering[control2[0]],numbering[control2[1]],numbering[control2[2]],numbering[control2[3]],numbering[control2[4]]);
-printf("¡á¦­        ¦­¦­        ¦­¦­        ¦­¦­        ¦­¦­        ¦­¡à\n");
-printf("¡à¦­        ¦­¦­        ¦­¦­        ¦­¦­        ¦­¦­        ¦­¡á\n");
-printf("¡á¦­      %s¦­¦­     %s ¦­¦­     %s ¦­¦­     %s ¦­¦­     %s ¦­¡à\n",shaping[temp2[0]],shaping[temp2[1]],shaping[temp2[2]],shaping[temp2[3]],shaping[temp2[4]]);
-printf("¡à¦±¦¬¦¬¦¬¦¬¦°¦±¦¬¦¬¦¬¦¬¦°¦±¦¬¦¬¦¬¦¬¦°¦±¦¬¦¬¦¬¦¬¦°¦±¦¬¦¬¦¬¦¬¦°¡á\n");
-printf("¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á\n");
-printf("´ç½ÅÀÇ Ä«µå ´ç½ÅÀÌ °¡Áö°íÀÖ´Â µ· : %d $ ÇöÀç ¹èÆÃÇÑ±İ¾× : %d $\n",(*abc).money,(*abc).bet);
-printf("¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á\n");
-printf("¡à¦®¦¬¦¬¦¬¦¬¦¯¦®¦¬¦¬¦¬¦¬¦¯¦®¦¬¦¬¦¬¦¬¦¯¦®¦¬¦¬¦¬¦¬¦¯¦®¦¬¦¬¦¬¦¬¦¯¡á\n");
-printf("¡á¦­%s      ¦­¦­%s      ¦­¦­%s      ¦­¦­%s      ¦­¦­%s      ¦­¡à\n",shaping[temp[0]],shaping[temp[1]],shaping[temp[2]],shaping[temp[3]],shaping[temp[4]]);
-printf("¡à¦­  %s    ¦­¦­  %s    ¦­¦­  %s    ¦­¦­  %s    ¦­¦­  %s    ¦­¡á\n",numbering[control[0]],numbering[control[1]],numbering[control[2]],numbering[control[3]],numbering[control[4]]);
-printf("¡á¦­        ¦­¦­        ¦­¦­        ¦­¦­        ¦­¦­        ¦­¡à\n");
-printf("¡à¦­        ¦­¦­        ¦­¦­        ¦­¦­        ¦­¦­        ¦­¡á\n");
-printf("¡á¦­      %s¦­¦­     %s ¦­¦­     %s ¦­¦­     %s ¦­¦­     %s ¦­¡à\n",shaping[temp[0]],shaping[temp[1]],shaping[temp[2]],shaping[temp[3]],shaping[temp[4]]);
-printf("¡à¦±¦¬¦¬¦¬¦¬¦°¦±¦¬¦¬¦¬¦¬¦°¦±¦¬¦¬¦¬¦¬¦°¦±¦¬¦¬¦¬¦¬¦°¦±¦¬¦¬¦¬¦¬¦°¡á\n");
-printf("¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á¡à¡á\n");
+printf("ì»´í“¨í„°ì˜ ì¹´ë“œ ì»´í“¨í„°ê°€ ê°€ì§€ê³ ìˆëŠ” ëˆ : %d $                     \n",(*abc1).money);
+printf("â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– \n");
+printf("â–¡â”â”â”â”â”â”“â”â”â”â”â”â”“â”â”â”â”â”â”“â”â”â”â”â”â”“â”â”â”â”â”â”“â– \n");
+printf("â– â”ƒ%s      â”ƒâ”ƒ%s      â”ƒâ”ƒ%s      â”ƒâ”ƒ%s      â”ƒâ”ƒ%s      â”ƒâ–¡\n",shaping[temp2[0]],shaping[temp2[1]],shaping[temp2[2]],shaping[temp2[3]],shaping[temp2[4]]);
+printf("â–¡â”ƒ  %s    â”ƒâ”ƒ  %s    â”ƒâ”ƒ  %s    â”ƒâ”ƒ  %s    â”ƒâ”ƒ  %s    â”ƒâ– \n",numbering[control2[0]],numbering[control2[1]],numbering[control2[2]],numbering[control2[3]],numbering[control2[4]]);
+printf("â– â”ƒ        â”ƒâ”ƒ        â”ƒâ”ƒ        â”ƒâ”ƒ        â”ƒâ”ƒ        â”ƒâ–¡\n");
+printf("â–¡â”ƒ        â”ƒâ”ƒ        â”ƒâ”ƒ        â”ƒâ”ƒ        â”ƒâ”ƒ        â”ƒâ– \n");
+printf("â– â”ƒ      %sâ”ƒâ”ƒ     %s â”ƒâ”ƒ     %s â”ƒâ”ƒ     %s â”ƒâ”ƒ     %s â”ƒâ–¡\n",shaping[temp2[0]],shaping[temp2[1]],shaping[temp2[2]],shaping[temp2[3]],shaping[temp2[4]]);
+printf("â–¡â”—â”â”â”â”â”›â”—â”â”â”â”â”›â”—â”â”â”â”â”›â”—â”â”â”â”â”›â”—â”â”â”â”â”›â– \n");
+printf("â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– \n");
+printf("ë‹¹ì‹ ì˜ ì¹´ë“œ ë‹¹ì‹ ì´ ê°€ì§€ê³ ìˆëŠ” ëˆ : %d $ í˜„ì¬ ë°°íŒ…í•œê¸ˆì•¡ : %d $\n",(*abc).money,(*abc).bet);
+printf("â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– \n");
+printf("â–¡â”â”â”â”â”â”“â”â”â”â”â”â”“â”â”â”â”â”â”“â”â”â”â”â”â”“â”â”â”â”â”â”“â– \n");
+printf("â– â”ƒ%s      â”ƒâ”ƒ%s      â”ƒâ”ƒ%s      â”ƒâ”ƒ%s      â”ƒâ”ƒ%s      â”ƒâ–¡\n",shaping[temp[0]],shaping[temp[1]],shaping[temp[2]],shaping[temp[3]],shaping[temp[4]]);
+printf("â–¡â”ƒ  %s    â”ƒâ”ƒ  %s    â”ƒâ”ƒ  %s    â”ƒâ”ƒ  %s    â”ƒâ”ƒ  %s    â”ƒâ– \n",numbering[control[0]],numbering[control[1]],numbering[control[2]],numbering[control[3]],numbering[control[4]]);
+printf("â– â”ƒ        â”ƒâ”ƒ        â”ƒâ”ƒ        â”ƒâ”ƒ        â”ƒâ”ƒ        â”ƒâ–¡\n");
+printf("â–¡â”ƒ        â”ƒâ”ƒ        â”ƒâ”ƒ        â”ƒâ”ƒ        â”ƒâ”ƒ        â”ƒâ– \n");
+printf("â– â”ƒ      %sâ”ƒâ”ƒ     %s â”ƒâ”ƒ     %s â”ƒâ”ƒ     %s â”ƒâ”ƒ     %s â”ƒâ–¡\n",shaping[temp[0]],shaping[temp[1]],shaping[temp[2]],shaping[temp[3]],shaping[temp[4]]);
+printf("â–¡â”—â”â”â”â”â”›â”—â”â”â”â”â”›â”—â”â”â”â”â”›â”—â”â”â”â”â”›â”—â”â”â”â”â”›â– \n");
+printf("â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– â–¡â– \n");
 }
 else
 {
-printf("==¹èÆÃ Æ÷±â==\n");
+printf("==ë°°íŒ… í¬ê¸°==\n");
 (*abc1).money = (*abc1).money +2 * (*abc).bet;
-printf("==´ç½ÅÀÇ µ· : %d==\n", (*abc).money);
-printf("==ÄÄÇ»ÅÍÀÇ µ· : %d==\n", (*abc1).money);
+printf("==ë‹¹ì‹ ì˜ ëˆ : %d==\n", (*abc).money);
+printf("==ì»´í“¨í„°ì˜ ëˆ : %d==\n", (*abc1).money);
 }
 
 }
@@ -1218,9 +1218,9 @@ grade = control;
 
 control2 =control;
 
-//½ºÆ®·¹ÀÌÆ®¸¦ ÆÇ´ÜÇÑ´Ù.
+//ìŠ¤íŠ¸ë ˆì´íŠ¸ë¥¼ íŒë‹¨í•œë‹¤.
 
-//¿©±â¼­ ·Î¾â À» µûÁö±âÀ§ÇØ control À» grade·Î ¹Ş´Â´Ù.
+//ì—¬ê¸°ì„œ ë¡œì–„ ì„ ë”°ì§€ê¸°ìœ„í•´ control ì„ gradeë¡œ ë°›ëŠ”ë‹¤.
 
 break;
 }
@@ -1232,7 +1232,7 @@ control ++;
 
 }
 
-//½ºÆ®·¹ÀÌÆ®¸¦ µûÁø´Ù.
+//ìŠ¤íŠ¸ë ˆì´íŠ¸ë¥¼ ë”°ì§„ë‹¤.
 
 for(i=0; i<4; i++)
 
@@ -1297,7 +1297,7 @@ flushset = 0;
 }
 
 
-/*Å×½ºÆÃÃâ·Âfor(i = 0; i < 13; i++)
+/*í…ŒìŠ¤íŒ…ì¶œë ¥for(i = 0; i < 13; i++)
 {
 	printf("%d", setarray[i]);
 }
@@ -1312,41 +1312,41 @@ if (setarray[0] * setarray[1] * setarray[2] * setarray[3] * setarray[12] == 1)
 
 if(seed1==1&&seed2 == 1&& grade ==8){
 
-printf("´ç½ÅÀÇÆĞ°¡Royal Straight FlushÀÔ´Ï´Ù!!!!\n");
+printf("ë‹¹ì‹ ì˜íŒ¨ê°€Royal Straight Flushì…ë‹ˆë‹¤!!!!\n");
 	(*abc).score = 13;
 royalstraightflush = 1;}
 
 if(seed1==1 &&seed2 == 1&& seed3==1 &&grade!=8){
 	(*abc).score = 12;
-printf("´ç½ÅÀÇ ÆĞ°¡= Straight FlushÀÔ´Ï´Ù!!!!\n");	
+printf("ë‹¹ì‹ ì˜ íŒ¨ê°€= Straight Flushì…ë‹ˆë‹¤!!!!\n");	
 straightflush = 1;}
 if(backcontrol ==1 && seed3 ==1){
 	(*abc).score = 11;
-printf("´ç½ÅÀÇÆĞ°¡ =Back Straight Flush=ÀÔ´Ï´Ù!!!!\n");
+printf("ë‹¹ì‹ ì˜íŒ¨ê°€ =Back Straight Flush=ì…ë‹ˆë‹¤!!!!\n");
 
 backstraightflush =1;}
 
 if(seed2!=1&&seed1 ==1&&grade==8){
 
-printf("´ç½ÅÀÇ ÆĞ°¡ =Mountain=ÀÔ´Ï´Ù!!!!\n");
+printf("ë‹¹ì‹ ì˜ íŒ¨ê°€ =Mountain=ì…ë‹ˆë‹¤!!!!\n");
 	(*abc).score = 7;
 mountain = 1;}
 
 if(backcontrol == 1&& seed3 !=1){
 	(*abc).score = 6;
-printf("´ç½ÅÀÇ ÆĞ°¡ =Back Straight=ÀÔ´Ï´Ù!!\n");
+printf("ë‹¹ì‹ ì˜ íŒ¨ê°€ =Back Straight=ì…ë‹ˆë‹¤!!\n");
 
 backstraight = 1;}
 
 if(seed1==1&&seed2!=1&&grade!=0&&grade!=8){
 	(*abc).score = 5;
-printf("´ç½ÅÀÇ ÆĞ°¡ =Straight=ÀÔ´Ï´Ù!!!!\n");
+printf("ë‹¹ì‹ ì˜ íŒ¨ê°€ =Straight=ì…ë‹ˆë‹¤!!!!\n");
 
 }
 
 if(seed3 ==1&&seed1!=1&&backcontrol != 1){
 	(*abc).score = 8;
-printf("´ç½ÅÀÇ ÆĞ°¡ =Flush= ÀÔ´Ï´Ù!!\n");
+printf("ë‹¹ì‹ ì˜ íŒ¨ê°€ =Flush= ì…ë‹ˆë‹¤!!\n");
 
 flush = 1;}
 
@@ -1356,7 +1356,7 @@ if(cardsum2 == 2)
 
 onepair = 1;
 (*abc).score = 2;
-printf("´ç½ÅÀº = One Pair =ÀÔ´Ï´Ù\n");
+printf("ë‹¹ì‹ ì€ = One Pair =ì…ë‹ˆë‹¤\n");
 
 }
 
@@ -1366,7 +1366,7 @@ if(cardsum2 == 3)
 	(*abc).score = 4;
 tripple = 1;
 
-printf("´ç½ÅÀº = Tripple =ÀÔ´Ï´Ù\n");
+printf("ë‹¹ì‹ ì€ = Tripple =ì…ë‹ˆë‹¤\n");
 
 }
 
@@ -1379,7 +1379,7 @@ if(cardsum2 == 4)
 
 twopair = 1;
 
-printf("´ç½ÅÀº =Two Pair=ÀÔ´Ï´Ù\n");
+printf("ë‹¹ì‹ ì€ =Two Pair=ì…ë‹ˆë‹¤\n");
 (*abc).score = 3;
 }
 
@@ -1390,20 +1390,20 @@ if(cardsum2 == 8)
 {
 fourcard = 1;
 (*abc).score = 10;
-printf("´ç½ÅÀº= Four Card =ÀÔ´Ï´Ù\n");
+printf("ë‹¹ì‹ ì€= Four Card =ì…ë‹ˆë‹¤\n");
 }
 if(cardsum2 == 6)
 {
 fullhouse = 1;
 (*abc).score = 9;
-printf("´ç½ÅÀº = Full House = ÀÔ´Ï´Ù\n");
+printf("ë‹¹ì‹ ì€ = Full House = ì…ë‹ˆë‹¤\n");
 }
 if((*abc).score == 1)
 {
-	printf("´ç½ÅÀÇ Á·º¸´Â ¾Æ¹«°Íµµ ¾Æ´Õ´Ï´Ù...\n");
+	printf("ë‹¹ì‹ ì˜ ì¡±ë³´ëŠ” ì•„ë¬´ê²ƒë„ ì•„ë‹™ë‹ˆë‹¤...\n");
 }
 
-//ÇÃ·¹ÀÌ¾îÀÇ Ä«µå¸¦ °Ë»çÇÏ¿´´Ù ÀÌ¹ø¿£ ÄÄÇ»ÅÍÀÇ Ä«µå¸¦ °Ë»çÇÏÀÚ
+//í”Œë ˆì´ì–´ì˜ ì¹´ë“œë¥¼ ê²€ì‚¬í•˜ì˜€ë‹¤ ì´ë²ˆì—” ì»´í“¨í„°ì˜ ì¹´ë“œë¥¼ ê²€ì‚¬í•˜ì
 
 seed3 = 0;
 seed2 = 0;
@@ -1453,13 +1453,13 @@ if(cardsums2 == 2)
 {
 	(*abc1).score = 2;
 onepair2 = 1;
-printf("ÄÄÇ»ÅÍ°¡ = One Pair =ÀÔ´Ï´Ù\n");
+printf("ì»´í“¨í„°ê°€ = One Pair =ì…ë‹ˆë‹¤\n");
 }
 if(cardsums2 == 3)
 {
 tripple2 = 1;
 (*abc1).score = 4;
-printf("ÄÄÇ»ÅÍ°¡ = Tripple =ÀÔ´Ï´Ù\n");
+printf("ì»´í“¨í„°ê°€ = Tripple =ì…ë‹ˆë‹¤\n");
 
 }
 
@@ -1469,7 +1469,7 @@ if(cardsums2 == 4)
 
 twopair2 = 1;
 
-printf("ÄÄÇ»ÅÍ°¡ = Two Pair =ÀÔ´Ï´Ù\n");
+printf("ì»´í“¨í„°ê°€ = Two Pair =ì…ë‹ˆë‹¤\n");
 (*abc1).score = 3;
 }
 
@@ -1479,7 +1479,7 @@ if(cardsums2 == 8)
 
 fourcard2 = 1;
 
-printf("ÄÄÇ»ÅÍ°¡ = Four Card = ÀÔ´Ï´Ù\n");
+printf("ì»´í“¨í„°ê°€ = Four Card = ì…ë‹ˆë‹¤\n");
 (*abc1).score = 10;
 }
 
@@ -1487,7 +1487,7 @@ if(cardsums2 == 6)
 {
 fullhouse2 = 1;
 (*abc1).score = 9;
-printf("ÄÄÇ»ÅÍ°¡ = Full House = ÀÔ´Ï´Ù\n");
+printf("ì»´í“¨í„°ê°€ = Full House = ì…ë‹ˆë‹¤\n");
 }
 /*for(i = 0; i < 13; i++)
 {
@@ -1511,7 +1511,7 @@ if(highcard == 1)
 seed1 = 1;
 grade = control;
 control2 = control;
-//¿©±â¼­ ÇÃ·¯½¬·ù¸¦ µûÁö±âÀ§ÇØ control À» grade·Î ¹Ş´Â´Ù.
+//ì—¬ê¸°ì„œ í”ŒëŸ¬ì‰¬ë¥˜ë¥¼ ë”°ì§€ê¸°ìœ„í•´ control ì„ gradeë¡œ ë°›ëŠ”ë‹¤.
 break;
 }
 else
@@ -1552,35 +1552,35 @@ flushset = 0;
 }
 if(seed1==1&&seed2 == 1&& grade ==8){
 	(*abc1).score = 13;
-printf("ÄÄÇ»ÅÍÀÇ ÆĞ°¡ =Royal Straight Flush = ÀÔ´Ï´Ù!!!!\n");
+printf("ì»´í“¨í„°ì˜ íŒ¨ê°€ =Royal Straight Flush = ì…ë‹ˆë‹¤!!!!\n");
 royalstraightflush2 = 1;}
 if(seed1==1&&seed2 == 1&&grade!=0&&grade!=8){
 	(*abc1).score = 11;
-printf("ÄÄÇ»ÅÍÀÇ ÆĞ°¡ = Straight Flush = ÀÔ´Ï´Ù!!!!\n");
+printf("ì»´í“¨í„°ì˜ íŒ¨ê°€ = Straight Flush = ì…ë‹ˆë‹¤!!!!\n");
 straightflush2 = 1;}
 if(backcontrol == 1 && seed3 == 1){
 	(*abc1).score = 12;
-printf("ÄÄÇ»ÅÍÀÇ ÆĞ°¡ = Back Straight Flush =ÀÔ´Ï´Ù!!!!\n");
+printf("ì»´í“¨í„°ì˜ íŒ¨ê°€ = Back Straight Flush =ì…ë‹ˆë‹¤!!!!\n");
 backstraightflush2 =1;}
 if(seed2!=1&&seed1 ==1&&grade==8){
 	(*abc1).score = 7;
-printf("ÄÄÇ»ÅÍÀÇ ÆĞ°¡ = Mountain = ÀÔ´Ï´Ù!!!!\n");
+printf("ì»´í“¨í„°ì˜ íŒ¨ê°€ = Mountain = ì…ë‹ˆë‹¤!!!!\n");
 mountain2 = 1;}
 if(backcontrol == 1 && seed3 != 1){
 	(*abc1).score = 6;
-printf("ÄÄÇ»ÅÍÀÇ ÆĞ°¡ = BackStraight = ÀÔ´Ï´Ù!!\n");
+printf("ì»´í“¨í„°ì˜ íŒ¨ê°€ = BackStraight = ì…ë‹ˆë‹¤!!\n");
 backstraight2 = 1;}
 if(seed1==1&&seed2!=1&&grade!=0&&grade!=8){
 	(*abc1).score = 5;
-printf("ÄÄÇ»ÅÍÀÇ ÆĞ°¡ = Straight =ÀÔ´Ï´Ù!!!!\n");
+printf("ì»´í“¨í„°ì˜ íŒ¨ê°€ = Straight =ì…ë‹ˆë‹¤!!!!\n");
 }
 if(seed3 ==1 &&seed1!=1){
 	(*abc1).score = 8;
-printf("ÄÄÇ»ÅÍÀÇ ÆĞ°¡ = Flush = ÀÔ´Ï´Ù!!\n");
+printf("ì»´í“¨í„°ì˜ íŒ¨ê°€ = Flush = ì…ë‹ˆë‹¤!!\n");
 flush2 = 1;}
 if ( (*abc1).score == 1 )
 {
-	printf("ÄÄÇ»ÅÍÀÇ Á·º¸´Â ¾Æ¹«°Íµµ ¾Æ´Õ´Ï´Ù!\n");
+	printf("ì»´í“¨í„°ì˜ ì¡±ë³´ëŠ” ì•„ë¬´ê²ƒë„ ì•„ë‹™ë‹ˆë‹¤!\n");
 }
 }
 
@@ -1644,24 +1644,24 @@ for(i = 1 ; i < 5001; i++)
 
 
 
-//p1Àº »ç¶÷À» ÀÇ¹Ì ,c ´Â ÄÄÇ»ÅÍ¸¦ ÀÇ¹ÌÇÑ´Ù.
+//p1ì€ ì‚¬ëŒì„ ì˜ë¯¸ ,c ëŠ” ì»´í“¨í„°ë¥¼ ì˜ë¯¸í•œë‹¤.
 
-//¦®¦¯¦°¦±¦­¦¬
-printf("             ¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á\n");
-printf("             ¡á ÀÎÃµ´ëÇĞ±³ ÄÄÇ»ÅÍ °øÇĞºÎ 201201495 ¹®¼º¿í ¸¸µë  ¡á\n");
-printf("             ¡á       incheon national university              ¡á\n");
-printf("             ¡á      computer engineering 201201495            ¡á\n");
-printf("             ¡á               CARD GAME                        ¡á\n");
-printf("             ¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á¡á\n");
-printf("                   ¼³¸í¼­¸¦ º¸½Ã°Ú½À´Ï±î?? º¸·Á¸é y¸¦ ÀÔ·ÂÇÏ¼¼¿ä!   \n");
+//â”â”“â”›â”—â”ƒâ”
+printf("             â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– \n");
+printf("             â–  ì¸ì²œëŒ€í•™êµ ì»´í“¨í„° ê³µí•™ë¶€ 201201495 ë¬¸ì„±ìš± ë§Œë“¬  â– \n");
+printf("             â–        incheon national university              â– \n");
+printf("             â–       computer engineering 201201495            â– \n");
+printf("             â–                CARD GAME                        â– \n");
+printf("             â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– \n");
+printf("                   ì„¤ëª…ì„œë¥¼ ë³´ì‹œê² ìŠµë‹ˆê¹Œ?? ë³´ë ¤ë©´ yë¥¼ ì…ë ¥í•˜ì„¸ìš”!   \n");
 printf("                                                \n");
 scanf("%c",&yes);
 if(yes == 'y' || yes == 'Y')
 {
 
 	printf("          ------------------------------------------------------\n");
-	printf("          -          ½ºÆäÀÌµå > ´ÙÀÌ¾Æ > ÇÏÆ® > Å¬·Î¹ö           -\n");
-	printf("          -                  Á·º¸ > ¼ıÀÚ > ¸ğ¾ç                 -\n");
+	printf("          -          ìŠ¤í˜ì´ë“œ > ë‹¤ì´ì•„ > í•˜íŠ¸ > í´ë¡œë²„           -\n");
+	printf("          -                  ì¡±ë³´ > ìˆ«ì > ëª¨ì–‘                 -\n");
 	printf("          - 1st  Royal Straight Flush                           -\n");
 	printf("          - 2nd  Back Straight Flush                            -\n");
 	printf("          - 3rd  Straight Flush                                 -\n");
@@ -1674,22 +1674,22 @@ if(yes == 'y' || yes == 'Y')
 	printf("          - 10th Triple                                         -\n");
 	printf("          - 11th Two Pair                                       -\n");
 	printf("          - 12th One Pair                                       -\n");
-	printf("          - 13th ¾Æ¹«°Íµµ ¾Æ´ÑÆĞ                                 -\n");
-	printf("          ÆÄ»ê½Ã 1ÆĞ ÄÄÇ»ÅÍ°¡ ÆÄ»êÇÒ½Ã 1½Â                        \n"); 
+	printf("          - 13th ì•„ë¬´ê²ƒë„ ì•„ë‹ŒíŒ¨                                 -\n");
+	printf("          íŒŒì‚°ì‹œ 1íŒ¨ ì»´í“¨í„°ê°€ íŒŒì‚°í• ì‹œ 1ìŠ¹                        \n"); 
 	printf("          -------------------------------------------------------\n");
 	
 }
-printf("                         ¸î»ç¶÷ÀÌ °ÔÀÓÀ» ÇÕ´Ï±î?? 5000¸í±îÁö ÇÃ·¹ÀÌ°¡´É ÇÕ´Ï´Ù");
+printf("                         ëª‡ì‚¬ëŒì´ ê²Œì„ì„ í•©ë‹ˆê¹Œ?? 5000ëª…ê¹Œì§€ í”Œë ˆì´ê°€ëŠ¥ í•©ë‹ˆë‹¤");
 scanf("%d",&maxplayer);
 while(maxplayer > 5000)
 {
-	printf("            5000¸íÀÌ»ó °ÔÀÓÀ» ÇÃ·¹ÀÌÇÒ¼ö ¾ø½À´Ï´Ù           ");
+	printf("            5000ëª…ì´ìƒ ê²Œì„ì„ í”Œë ˆì´í• ìˆ˜ ì—†ìŠµë‹ˆë‹¤           ");
 	printf("\n");
-	printf("                      ´Ù½Ã ÀÔ·Â ÇÏ¼¼¿ä !!                  ");
+	printf("                      ë‹¤ì‹œ ì…ë ¥ í•˜ì„¸ìš” !!                  ");
 	scanf("%d",&maxplayer);
 }
 
-printf("                           ½ÃÀÛÇÏ·Á¸é y¸¦ ÀÔ·ÂÇÏ¼¼¿ä!!                   \n");
+printf("                           ì‹œì‘í•˜ë ¤ë©´ yë¥¼ ì…ë ¥í•˜ì„¸ìš”!!                   \n");
 
 scanf("%c",&yes);
 
@@ -1719,9 +1719,9 @@ c.shape[i][j] = 0;
 }
 p1.score = 1;
 c.score = 1;
-	printf("                  %d ¹øÂ° PLAYER°¡ °ÔÀÓÀ» ½ÃÀÛÇÕ´Ï´Ù !!                 ",playercounting);
+	printf("                  %d ë²ˆì§¸ PLAYERê°€ ê²Œì„ì„ ì‹œì‘í•©ë‹ˆë‹¤ !!                 ",playercounting);
 	printf("\n");
-printf("                           ½ÃÀÛÇÏ·Á¸é y¸¦ ÀÔ·ÂÇÏ¼¼¿ä!!                     \n");
+printf("                           ì‹œì‘í•˜ë ¤ë©´ yë¥¼ ì…ë ¥í•˜ì„¸ìš”!!                     \n");
 scanf("%c",&yes);
 while(yes=='y' || yes =='Y')
 {
@@ -1755,11 +1755,11 @@ p1.score = 1;
 c.score = 1;
 if(p1.money == 0 || c.money ==0)
 {
-	printf("   ÇöÀç Player%d ÀÇ %d ¹øÂ° ÆÇÀÔ´Ï´Ù ÀüÀûÀº  %d½Â %d ÆĞ ÀÔ´Ï´Ù\n",playercounting,p1.counting,p1.win,p1.lose);
+	printf("   í˜„ì¬ Player%d ì˜ %d ë²ˆì§¸ íŒì…ë‹ˆë‹¤ ì „ì ì€  %dìŠ¹ %d íŒ¨ ì…ë‹ˆë‹¤\n",playercounting,p1.counting,p1.win,p1.lose);
 	printf("\n");
-	printf("                   »õ·Î¿î°ÔÀÓÀ» ½ÃÀÛÇÕ´Ï´Ù !!\n");
+	printf("                   ìƒˆë¡œìš´ê²Œì„ì„ ì‹œì‘í•©ë‹ˆë‹¤ !!\n");
 	printf("\n");
-	printf("                    ÃÊ±âÀÚº»±İÀ» ¼³Á¤ÇÏ¼¼¿ä!!\n");
+	printf("                    ì´ˆê¸°ìë³¸ê¸ˆì„ ì„¤ì •í•˜ì„¸ìš”!!\n");
 	scanf("%d",&startmoney);
 	p1.money = startmoney;
 	c.money = startmoney;
@@ -1778,16 +1778,16 @@ if(p1.money <= 0 || c.money <= 0)
 {
  if(p1.money <= 0)
 {
-	printf("                             ´ç½ÅÀº ÆÄ»êÇß½À´Ï´Ù \n");
+	printf("                             ë‹¹ì‹ ì€ íŒŒì‚°í–ˆìŠµë‹ˆë‹¤ \n");
 	printf("\n");
-	printf("                             ´ç½ÅÀº 1ÆĞ°¡ Ãß°¡µË´Ï´Ù \n");
+	printf("                             ë‹¹ì‹ ì€ 1íŒ¨ê°€ ì¶”ê°€ë©ë‹ˆë‹¤ \n");
 	p1.sumofmoney = p1.sumofmoney + (p1.money - startmoney);
 	c.sumofmoney = c.sumofmoney + (c.money - startmoney);
 	p1.lose =p1.lose + 1;
 	c.win =c.win + 1;
-	printf("          Á¡¼öÆÇÀ» º¸½Ã°Å³ª °ÔÀÓÀ» ´ÙÀ½ player¿¡°Ô ³Ñ±â·Á¸é y¸¦ ÀÔ·ÂÇÏ¼¼¿ä!!\n");
+	printf("          ì ìˆ˜íŒì„ ë³´ì‹œê±°ë‚˜ ê²Œì„ì„ ë‹¤ìŒ playerì—ê²Œ ë„˜ê¸°ë ¤ë©´ yë¥¼ ì…ë ¥í•˜ì„¸ìš”!!\n");
 	printf("\n");
-	printf("            ´ç½ÅÀÇ ´ÙÀ½ °ÔÀÓÀ» ½ÃÀÛÇÏ·Á¸é yÀÌ¿ÜÀÇ ¾Æ¹«Å°³ª ÀÔ·ÂÇÏ¼¼¿ä!!\n");
+	printf("            ë‹¹ì‹ ì˜ ë‹¤ìŒ ê²Œì„ì„ ì‹œì‘í•˜ë ¤ë©´ yì´ì™¸ì˜ ì•„ë¬´í‚¤ë‚˜ ì…ë ¥í•˜ì„¸ìš”!!\n");
 	scanf("%c",&scoreboard);
 	scanf("%c",&scoreboard);
 	p1.counting++;
@@ -1795,29 +1795,29 @@ if(p1.money <= 0 || c.money <= 0)
 				
   if(c.money <= 0)
 {
-	printf("                             ÄÄÇ»ÅÍ°¡ ÆÄ»êÇß½À´Ï´Ù \n");
+	printf("                             ì»´í“¨í„°ê°€ íŒŒì‚°í–ˆìŠµë‹ˆë‹¤ \n");
 	printf("\n");
-		printf("                         ´ç½ÅÀº 1½ÂÀÌ Ãß°¡µË´Ï´Ù\n");
+		printf("                         ë‹¹ì‹ ì€ 1ìŠ¹ì´ ì¶”ê°€ë©ë‹ˆë‹¤\n");
 	p1.sumofmoney = p1.sumofmoney + (p1.money - startmoney);
 	c.sumofmoney = c.sumofmoney + (c.money - startmoney);
 	p1.win =p1.win + 1;
 	c.lose =c.lose + 1;
-	printf("             Á¡¼öÆÇÀ» º¸½Ã°Å³ª °ÔÀÓÀ» ´ÙÀ½ player¿¡°Ô ³Ñ±â·Á¸é y¸¦ ÀÔ·ÂÇÏ¼¼¿ä!!\n");
+	printf("             ì ìˆ˜íŒì„ ë³´ì‹œê±°ë‚˜ ê²Œì„ì„ ë‹¤ìŒ playerì—ê²Œ ë„˜ê¸°ë ¤ë©´ yë¥¼ ì…ë ¥í•˜ì„¸ìš”!!\n");
 	printf("\n");
-	printf("               ´ç½ÅÀÇ ´ÙÀ½ °ÔÀÓÀ» ½ÃÀÛÇÏ·Á¸é yÀÌ¿ÜÀÇ ¾Æ¹«Å°³ª ÀÔ·ÂÇÏ¼¼¿ä!!\n");
+	printf("               ë‹¹ì‹ ì˜ ë‹¤ìŒ ê²Œì„ì„ ì‹œì‘í•˜ë ¤ë©´ yì´ì™¸ì˜ ì•„ë¬´í‚¤ë‚˜ ì…ë ¥í•˜ì„¸ìš”!!\n");
 	scanf("%c",&scoreboard);
 	scanf("%c",&scoreboard);
 	p1.counting++;
   }
 	if(scoreboard == 'y' || scoreboard == 'Y')
 		{
-	printf("                        Á¡           ¼ö          ÆÇ          \n");
-	printf("                        ½Â        ÆĞ            ´©Àû¾×      \n");
+	printf("                        ì            ìˆ˜          íŒ          \n");
+	printf("                        ìŠ¹        íŒ¨            ëˆ„ì ì•¡      \n");
 	printf("        COMPUTER        %d        %d             %d            \n",c.win , c.lose,c.sumofmoney);
-	printf("          ´ç½Å          %d        %d             %d             \n",p1.win, p1.lose,p1.sumofmoney);
-	printf("           PLAYER %d  ÀÇ %d¹øÂ° °ÔÀÓÀ» ½ÃÀÛÇÏ½Ã·Á¸é y¸¦ ÀÔ·ÂÇÏ¼¼¿ä!!\n",playercounting,p1.counting);
+	printf("          ë‹¹ì‹           %d        %d             %d             \n",p1.win, p1.lose,p1.sumofmoney);
+	printf("           PLAYER %d  ì˜ %dë²ˆì§¸ ê²Œì„ì„ ì‹œì‘í•˜ì‹œë ¤ë©´ yë¥¼ ì…ë ¥í•˜ì„¸ìš”!!\n",playercounting,p1.counting);
 	printf("\n");
-	printf                     ("´ÙÀ½ PLAYER·Î °ÔÀÓÀ» ³Ñ±â½Ã·Á¸é yÀÌ¿ÜÀÇ ¾Æ¹«Å°³ª ÀÔ·ÂÇÏ¼¼¿ä!! \n");
+	printf                     ("ë‹¤ìŒ PLAYERë¡œ ê²Œì„ì„ ë„˜ê¸°ì‹œë ¤ë©´ yì´ì™¸ì˜ ì•„ë¬´í‚¤ë‚˜ ì…ë ¥í•˜ì„¸ìš”!! \n");
 	scanf("%c",&yes);
 	scanf("%c",&yes);
 	if(yes != 'y' && yes != 'Y')
@@ -1832,7 +1832,7 @@ if(p1.money <= 0 || c.money <= 0)
 }
 else
 {
-	printf("       ÄÄÇ»ÅÍ¿Í ´ç½ÅÁß ¾Æ¹«µµ ÆÄ»êÇÏÁö ¾Ê¾Ò½À´Ï´Ù ´ÙÀ½¹èÆÃÀ» ½ÃÀÛÇÕ´Ï´Ù !!\n");
+	printf("       ì»´í“¨í„°ì™€ ë‹¹ì‹ ì¤‘ ì•„ë¬´ë„ íŒŒì‚°í•˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤ ë‹¤ìŒë°°íŒ…ì„ ì‹œì‘í•©ë‹ˆë‹¤ !!\n");
 	printf("\n");
 }
       
@@ -1888,22 +1888,22 @@ else
 		
 			   for(i = 1; i<maxplayer+1; i++)
 			   {
-printf("          %d µî    %d½Â   %dÆĞ   ´©Àû¾× : %d   [%d PLAYER]          \n",i,playerwin[playerindex[i]],playerlose[playerindex[i]],player[playerindex[i]],playerindex[i]);
+printf("          %d ë“±    %dìŠ¹   %díŒ¨   ëˆ„ì ì•¡ : %d   [%d PLAYER]          \n",i,playerwin[playerindex[i]],playerlose[playerindex[i]],player[playerindex[i]],playerindex[i]);
 			   }
-			   printf("              ¼øÀ§´Â  ´©Àû¾× ¼øÀÔ´Ï´Ù !!\n");
+			   printf("              ìˆœìœ„ëŠ”  ëˆ„ì ì•¡ ìˆœì…ë‹ˆë‹¤ !!\n");
 			   printf("\n");
-			   printf("              ´©Àû¾×ÀÌ °°À¸¸é ´õ ¸¹ÀÌ Áö°íµµ µ·ÀÌ °°ÀºÂÊÀÌ ¼øÀ§°¡³ô½À´Ï´Ù\n");
+			   printf("              ëˆ„ì ì•¡ì´ ê°™ìœ¼ë©´ ë” ë§ì´ ì§€ê³ ë„ ëˆì´ ê°™ì€ìª½ì´ ìˆœìœ„ê°€ë†’ìŠµë‹ˆë‹¤\n");
 			   printf("\n");
-			   printf("              ´©Àû¾×ÀÌ °°°í ÆĞµµ °°À¸¸é ´õ Àû°ÔÀÌ±â°íµµ µ·ÀÌ °°ÀºÂÊÀÌ ¼øÀ§°¡ ³ô½À´Ï´Ù\n");
+			   printf("              ëˆ„ì ì•¡ì´ ê°™ê³  íŒ¨ë„ ê°™ìœ¼ë©´ ë” ì ê²Œì´ê¸°ê³ ë„ ëˆì´ ê°™ì€ìª½ì´ ìˆœìœ„ê°€ ë†’ìŠµë‹ˆë‹¤\n");
 			   printf("\n");
 
 		
 		
 
 		
-printf("                              ¸ğµç ÇÃ·¹ÀÌ¾î°¡ °ÔÀÓÀ» ¸¶ÃÆ½À´Ï´Ù         =\n");
+printf("                              ëª¨ë“  í”Œë ˆì´ì–´ê°€ ê²Œì„ì„ ë§ˆì³¤ìŠµë‹ˆë‹¤         =\n");
 printf("\n");
-printf("                      =             °ÔÀÓÀ» Á¾·áÇÏ°Ú½À´Ï´Ù           =\n");
+printf("                      =             ê²Œì„ì„ ì¢…ë£Œí•˜ê² ìŠµë‹ˆë‹¤           =\n");
 return 0;
 
 

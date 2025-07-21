@@ -6,9 +6,9 @@ struct Stats {
     int maxHp;
     int attack;
 
-    int level;      // ¡Ú Ãß°¡
-    int exp;        // ¡Ú Ãß°¡
-    int nextExp;    // ´ÙÀ½ ·¹º§±îÁö ÇÊ¿äÇÑ °æÇèÄ¡
+    int level;      // â˜… ì¶”ê°€
+    int exp;        // â˜… ì¶”ê°€
+    int nextExp;    // ë‹¤ìŒ ë ˆë²¨ê¹Œì§€ í•„ìš”í•œ ê²½í—˜ì¹˜
 
     Stats(int maxHp = 100, int attack = 10, int level = 1)
         : hp(maxHp), maxHp(maxHp), attack(attack), level(level), exp(0), nextExp(100) {

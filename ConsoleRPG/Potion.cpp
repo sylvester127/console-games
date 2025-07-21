@@ -1,3 +1,3 @@
 #include "Potion.h"
 
-Potion::Potion() : Item("È¸º¹ Æ÷¼Ç", 30) {}
+Potion::Potion() : Item("íšŒë³µ í¬ì…˜", 30) {}

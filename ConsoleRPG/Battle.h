@@ -7,7 +7,7 @@
 
 class Battle {
 public:
-    Battle(Character& player, Enemy& enemy, Inventory& inventory); // ¡ç ÀÎº¥Åä¸® Ãß°¡
+    Battle(Character& player, Enemy& enemy, Inventory& inventory); // â† ì¸ë²¤í† ë¦¬ ì¶”ê°€
     void Start();
 
 private:

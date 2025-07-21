@@ -6,7 +6,7 @@ Battle::Battle(Character& player, Enemy& enemy, Inventory& inventory)
 }
 
 void Battle::Start() {
-    std::cout << "\n[ÀüÅõ ½ÃÀÛ!]" << std::endl;
+    std::cout << "\n[ì „íˆ¬ ì‹œì‘!]" << std::endl;
 
     player.DisplayStatus();
     enemy.DisplayStatus();
@@ -15,10 +15,10 @@ void Battle::Start() {
         PlayerTurn();
 
         if (!enemy.IsAlive()) {
-            std::cout << "\n>>> ½Â¸®Çß½À´Ï´Ù!" << std::endl;
+            std::cout << "\n>>> ìŠ¹ë¦¬í–ˆìŠµë‹ˆë‹¤!" << std::endl;
 
-            int gainedExp = 50;  // ¿¹½Ã °æÇèÄ¡
-            std::cout << "°æÇèÄ¡ " << gainedExp << " È¹µæ!" << std::endl;
+            int gainedExp = 50;  // ì˜ˆì‹œ ê²½í—˜ì¹˜
+            std::cout << "ê²½í—˜ì¹˜ " << gainedExp << " íšë“!" << std::endl;
             player.GainExp(gainedExp);
 
             break;
@@ -27,7 +27,7 @@ void Battle::Start() {
         EnemyTurn();
 
         if (!player.IsAlive()) {
-            std::cout << "\n>>> ÆĞ¹èÇß½À´Ï´Ù..." << std::endl;
+            std::cout << "\n>>> íŒ¨ë°°í–ˆìŠµë‹ˆë‹¤..." << std::endl;
             break;
         }
     }
@@ -35,42 +35,42 @@ void Battle::Start() {
 
 void Battle::PlayerTurn() {
     int choice = 0;
-    std::cout << "\n>> ´ç½ÅÀÇ ÅÏ <<" << std::endl;
-    std::cout << "1. °ø°İ" << std::endl;
-    std::cout << "2. ¾ÆÀÌÅÛ »ç¿ë" << std::endl;
-    std::cout << "¼±ÅÃ >> ";
+    std::cout << "\n>> ë‹¹ì‹ ì˜ í„´ <<" << std::endl;
+    std::cout << "1. ê³µê²©" << std::endl;
+    std::cout << "2. ì•„ì´í…œ ì‚¬ìš©" << std::endl;
+    std::cout << "ì„ íƒ >> ";
     std::cin >> choice;
 
     if (choice == 1) {
-        std::cout << player.GetName() << "ÀÇ °ø°İ!" << std::endl;
+        std::cout << player.GetName() << "ì˜ ê³µê²©!" << std::endl;
         enemy.TakeDamage(player.GetAttack());
         enemy.DisplayStatus();
     }
     else if (choice == 2) {
         inventory.ShowItems();
-        std::cout << "»ç¿ëÇÒ ¾ÆÀÌÅÛ ¹øÈ£ ÀÔ·Â >> ";
+        std::cout << "ì‚¬ìš©í•  ì•„ì´í…œ ë²ˆí˜¸ ì…ë ¥ >> ";
         int index;
         std::cin >> index;
 
         Item* item = inventory.UseItem(index);
         if (item != nullptr) {
-            std::cout << item->GetName() << "À»(¸¦) »ç¿ëÇß½À´Ï´Ù!\n";
+            std::cout << item->GetName() << "ì„(ë¥¼) ì‚¬ìš©í–ˆìŠµë‹ˆë‹¤!\n";
             player.Heal(item->GetHealAmount());
             player.DisplayStatus();
-            delete item; // ¸Ş¸ğ¸® ÇØÁ¦
+            delete item; // ë©”ëª¨ë¦¬ í•´ì œ
         }
         else {
-            std::cout << "Àß¸øµÈ ¼±ÅÃÀÔ´Ï´Ù. ÅÏÀ» ¼Ò¸ğÇß½À´Ï´Ù.\n";
+            std::cout << "ì˜ëª»ëœ ì„ íƒì…ë‹ˆë‹¤. í„´ì„ ì†Œëª¨í–ˆìŠµë‹ˆë‹¤.\n";
         }
     }
     else {
-        std::cout << "Àß¸øµÈ ÀÔ·ÂÀÔ´Ï´Ù. ÅÏÀ» ¼Ò¸ğÇß½À´Ï´Ù.\n";
+        std::cout << "ì˜ëª»ëœ ì…ë ¥ì…ë‹ˆë‹¤. í„´ì„ ì†Œëª¨í–ˆìŠµë‹ˆë‹¤.\n";
     }
 }
 
 void Battle::EnemyTurn() {
-    std::cout << "\n>> ÀûÀÇ ÅÏ <<" << std::endl;
-    std::cout << enemy.GetName() << "ÀÇ °ø°İ!" << std::endl;
+    std::cout << "\n>> ì ì˜ í„´ <<" << std::endl;
+    std::cout << enemy.GetName() << "ì˜ ê³µê²©!" << std::endl;
 
     player.TakeDamage(enemy.GetAttack());
     player.DisplayStatus();

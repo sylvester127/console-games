@@ -7,11 +7,11 @@ void Inventory::AddItem(Item* item) {
 
 void Inventory::ShowItems() const {
     if (items.empty()) {
-        std::cout << "ÀÎº¥Åä¸®¿¡ ¾ÆÀÌÅÛÀÌ ¾ø½À´Ï´Ù.\n";
+        std::cout << "ì¸ë²¤í† ë¦¬ì— ì•„ì´í…œì´ ì—†ìŠµë‹ˆë‹¤.\n";
         return;
     }
 
-    std::cout << "[ÀÎº¥Åä¸® ¸ñ·Ï]\n";
+    std::cout << "[ì¸ë²¤í† ë¦¬ ëª©ë¡]\n";
     for (size_t i = 0; i < items.size(); ++i) {
         std::cout << i + 1 << ". " << items[i]->GetName() << std::endl;
     }

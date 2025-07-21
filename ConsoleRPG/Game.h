@@ -9,17 +9,17 @@
 class Game {
 
 public:
-    Game();         // »ı¼ºÀÚ
-    ~Game();        // ¼Ò¸êÀÚ
+    Game();         // ìƒì„±ì
+    ~Game();        // ì†Œë©¸ì
 
-    void Run();     // °ÔÀÓ ½ÃÀÛ
+    void Run();     // ê²Œì„ ì‹œì‘
 
 private:
-    void PrintTitle();       // Å¸ÀÌÆ² Ãâ·Â
-    void MainMenu();         // ¸ŞÀÎ ¸Ş´º ·çÇÁ
-    void CreatePlayer();     // ÇÃ·¹ÀÌ¾î »ı¼º (ÈÄ¿¡ ±¸Çö)
-    void StartBattle();      // ÀüÅõ ½ÃÀÛ (ÈÄ¿¡ ±¸Çö)
-    bool isRunning;          // °ÔÀÓ ·çÇÁ »óÅÂ
+    void PrintTitle();       // íƒ€ì´í‹€ ì¶œë ¥
+    void MainMenu();         // ë©”ì¸ ë©”ë‰´ ë£¨í”„
+    void CreatePlayer();     // í”Œë ˆì´ì–´ ìƒì„± (í›„ì— êµ¬í˜„)
+    void StartBattle();      // ì „íˆ¬ ì‹œì‘ (í›„ì— êµ¬í˜„)
+    bool isRunning;          // ê²Œì„ ë£¨í”„ ìƒíƒœ
 
     Character player;
     Enemy enemy;
