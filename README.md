@@ -5,8 +5,8 @@ This repository is a collection of various console-based game projects developed
 ## Projects Overview
 
 -   **ConsoleRPG**: A console-based Role-Playing Game (RPG) implemented in C++.
--   **DJ+MAX+project**: A rhythm game project, likely implemented in C++.
--   **MainApp**: A C# project that appears to contain multiple mini-games like Baseball Game, Rock Paper Scissors, and UpDown Game.
+-   **DJ+MAX+project**: A rhythm game implemented in C++.
+-   **MainApp**: A C# project with three mini-games: Baseball Game, Rock Paper Scissors, and UpDown Game.
 -   **Poker**: A C# project for a console-based Poker game.
 -   **Rhythm_Game**: Another C# project for a rhythm game.
 -   **Snake**: A classic Snake game implemented in C++.
